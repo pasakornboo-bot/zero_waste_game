@@ -322,11 +322,19 @@
 
             <!-- Event Logo + Language Toggle (Top-Right) -->
             <div class="flex items-center gap-2 shrink-0 order-2 md:order-3">
-                <button type="button" onclick="toggleLanguage()" title="Switch Language (TH / EN)"
-                    class="lang-toggle-btn flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-slate-100 hover:bg-emerald-50 border border-slate-200 hover:border-emerald-300 text-slate-700 font-extrabold text-xs shadow-sm active:scale-95 transition cursor-pointer">
-                    <span class="lang-flag-slot w-5 h-3.5 inline-flex items-center justify-center rounded-[2px] overflow-hidden shadow-xs shrink-0"></span>
-                    <span class="lang-code-label">TH</span>
-                </button>
+                <div role="group" aria-label="Language selector"
+                    class="inline-flex items-center p-0.5 rounded-full bg-slate-100 border border-slate-200 shadow-inner gap-0.5">
+                    <button type="button" data-lang-btn="th" onclick="setLanguage('th')" aria-pressed="true"
+                        class="lang-option-btn flex items-center gap-1 px-2 py-1 rounded-full text-[11px] font-extrabold transition cursor-pointer">
+                        <span class="lang-flag-th w-4 h-3 inline-flex items-center justify-center rounded-[2px] overflow-hidden shrink-0"></span>
+                        <span>TH</span>
+                    </button>
+                    <button type="button" data-lang-btn="en" onclick="setLanguage('en')" aria-pressed="false"
+                        class="lang-option-btn flex items-center gap-1 px-2 py-1 rounded-full text-[11px] font-extrabold transition cursor-pointer">
+                        <span class="lang-flag-en w-4 h-3 inline-flex items-center justify-center rounded-[2px] overflow-hidden shrink-0"></span>
+                        <span>EN</span>
+                    </button>
+                </div>
                 <img src="logo-sustainability-day.png" alt="IPSR Sustainability Day"
                     class="h-9 sm:h-11 lg:h-12 w-auto object-contain">
             </div>
@@ -669,7 +677,7 @@
             </button>
         </div>
         <div class="text-[10px] sm:text-xs font-semibold text-emerald-100 tracking-wide">
-            IPSR ZERO WASTE CHALLENGE • v1.1.0
+            IPSR ZERO WASTE CHALLENGE • v1.1.1
         </div>
     </footer>
 
@@ -679,12 +687,20 @@
         class="fixed inset-0 flex flex-col items-center justify-center p-4 sm:p-6 z-40 bg-emerald-950/10 backdrop-blur-sm overflow-y-auto">
         <div
             class="max-w-3xl w-full bg-white/95 rounded-3xl shadow-2xl border-2 border-emerald-100 p-6 sm:p-8 flex flex-col items-center text-center gap-4 sm:gap-5 my-auto relative">
-            <!-- Language Flag Toggle (Top-Right of Start Card) -->
-            <button type="button" onclick="toggleLanguage()" title="Switch Language (TH / EN)"
-                class="lang-toggle-btn absolute top-4 right-4 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-100 hover:bg-emerald-50 border border-slate-200 hover:border-emerald-300 text-slate-700 font-extrabold text-xs sm:text-sm shadow-sm active:scale-95 transition cursor-pointer">
-                <span class="lang-flag-slot w-5 h-3.5 inline-flex items-center justify-center rounded-[2px] overflow-hidden shadow-xs shrink-0"></span>
-                <span class="lang-code-label">TH</span>
-            </button>
+            <!-- Language Segmented Toggle (Top-Right of Start Card) -->
+            <div role="group" aria-label="Language selector"
+                class="absolute top-3.5 right-3.5 sm:top-4 sm:right-4 inline-flex items-center p-0.5 rounded-full bg-slate-100 border border-slate-200 shadow-inner gap-0.5">
+                <button type="button" data-lang-btn="th" onclick="setLanguage('th')" aria-pressed="true"
+                    class="lang-option-btn flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-extrabold transition cursor-pointer">
+                    <span class="lang-flag-th w-4 h-3 inline-flex items-center justify-center rounded-[2px] overflow-hidden shrink-0"></span>
+                    <span>TH</span>
+                </button>
+                <button type="button" data-lang-btn="en" onclick="setLanguage('en')" aria-pressed="false"
+                    class="lang-option-btn flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-extrabold transition cursor-pointer">
+                    <span class="lang-flag-en w-4 h-3 inline-flex items-center justify-center rounded-[2px] overflow-hidden shrink-0"></span>
+                    <span>EN</span>
+                </button>
+            </div>
             <!-- Official Logo Pill on Start Screen -->
             <div class="flex items-center justify-center">
                 <img src="logo-internal.png" alt="มหาวิทยาลัยมหิดล สถาบันวิจัยประชากรและสังคม"
@@ -938,7 +954,7 @@
                         ↺ คืนค่าเริ่มต้น
                     </button>
                 </div>
-                <div class="text-[11px] font-semibold text-slate-400">v1.1.0</div>
+                <div class="text-[11px] font-semibold text-slate-400">v1.1.1</div>
             </div>
 
             <!-- Save / Close -->
@@ -1605,24 +1621,37 @@
             applyLanguage();
         }
 
-        function toggleLanguage() {
-            currentLang = currentLang === 'th' ? 'en' : 'th';
+        function setLanguage(lang) {
+            const next = lang === 'en' ? 'en' : 'th';
+            if (next === currentLang) return;
+            currentLang = next;
             try {
                 localStorage.setItem(LANG_STORAGE_KEY, currentLang);
             } catch (e) { }
             applyLanguage();
         }
 
+        function toggleLanguage() {
+            setLanguage(currentLang === 'th' ? 'en' : 'th');
+        }
+
         function applyLanguage() {
             const isEn = currentLang === 'en';
             document.documentElement.lang = isEn ? 'en' : 'th';
 
-            // Update all flag toggle buttons
-            document.querySelectorAll('.lang-flag-slot').forEach(el => {
-                el.innerHTML = FLAG_SVG[currentLang];
-            });
-            document.querySelectorAll('.lang-code-label').forEach(el => {
-                el.textContent = isEn ? 'EN' : 'TH';
+            // Populate both flag SVGs and highlight the active language pill
+            document.querySelectorAll('.lang-flag-th').forEach(el => { el.innerHTML = FLAG_SVG.th; });
+            document.querySelectorAll('.lang-flag-en').forEach(el => { el.innerHTML = FLAG_SVG.en; });
+            document.querySelectorAll('.lang-option-btn').forEach(btn => {
+                const isActive = btn.getAttribute('data-lang-btn') === currentLang;
+                btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+                if (isActive) {
+                    btn.classList.add('bg-emerald-600', 'text-white', 'shadow-sm');
+                    btn.classList.remove('text-slate-500', 'opacity-70', 'hover:opacity-100', 'hover:bg-white/70', 'hover:text-slate-800');
+                } else {
+                    btn.classList.remove('bg-emerald-600', 'text-white', 'shadow-sm');
+                    btn.classList.add('text-slate-500', 'opacity-70', 'hover:opacity-100', 'hover:bg-white/70', 'hover:text-slate-800');
+                }
             });
 
             // HUD
