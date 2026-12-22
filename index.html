@@ -320,8 +320,13 @@
                     class="h-12 sm:h-14 lg:h-16 w-auto max-w-[92vw] md:max-w-[360px] lg:max-w-[420px] object-contain drop-shadow-sm">
             </h1>
 
-            <!-- Event Logo (Top-Right) -->
-            <div class="flex items-center shrink-0 order-2 md:order-3">
+            <!-- Event Logo + Language Toggle (Top-Right) -->
+            <div class="flex items-center gap-2 shrink-0 order-2 md:order-3">
+                <button type="button" onclick="toggleLanguage()" title="Switch Language (TH / EN)"
+                    class="lang-toggle-btn flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-slate-100 hover:bg-emerald-50 border border-slate-200 hover:border-emerald-300 text-slate-700 font-extrabold text-xs shadow-sm active:scale-95 transition cursor-pointer">
+                    <span class="lang-flag-slot w-5 h-3.5 inline-flex items-center justify-center rounded-[2px] overflow-hidden shadow-xs shrink-0"></span>
+                    <span class="lang-code-label">TH</span>
+                </button>
                 <img src="logo-sustainability-day.png" alt="IPSR Sustainability Day"
                     class="h-9 sm:h-11 lg:h-12 w-auto object-contain">
             </div>
@@ -337,25 +342,25 @@
             class="game-hud w-full max-w-6xl mx-auto shrink-0 bg-white/90 backdrop-blur-md rounded-2xl sm:rounded-3xl shadow-md border border-emerald-100 px-3 py-1.5 sm:px-5 sm:py-2.5 flex flex-col gap-1.5 sm:gap-2">
             <div class="grid grid-cols-4 gap-2 sm:gap-4 items-center text-center">
                 <div class="game-hud-cell bg-amber-50 border border-amber-200/80 rounded-xl sm:rounded-2xl py-1 sm:py-1.5 px-2">
-                    <div class="text-[10px] sm:text-xs font-bold text-amber-700">⭐ คะแนน</div>
+                    <div id="hudScoreLabel" class="text-[10px] sm:text-xs font-bold text-amber-700">⭐ คะแนน</div>
                     <div id="scoreDisplay"
                         class="text-lg sm:text-2xl lg:text-3xl font-black text-amber-600 tabular-nums leading-tight">0
                     </div>
                 </div>
                 <div class="game-hud-cell bg-sky-50 border border-sky-200/80 rounded-xl sm:rounded-2xl py-1 sm:py-1.5 px-2">
-                    <div class="text-[10px] sm:text-xs font-bold text-sky-700">⏱️ เวลา (วิ)</div>
+                    <div id="hudTimerLabel" class="text-[10px] sm:text-xs font-bold text-sky-700">⏱️ เวลา (วิ)</div>
                     <div id="timerDisplay"
                         class="text-lg sm:text-2xl lg:text-3xl font-black text-sky-700 tabular-nums leading-tight">60
                     </div>
                 </div>
                 <div class="game-hud-cell bg-orange-50 border border-orange-200/80 rounded-xl sm:rounded-2xl py-1 sm:py-1.5 px-2">
-                    <div class="text-[10px] sm:text-xs font-bold text-orange-700">🔥 คอมโบ</div>
+                    <div id="hudComboLabel" class="text-[10px] sm:text-xs font-bold text-orange-700">🔥 คอมโบ</div>
                     <div id="comboDisplay"
                         class="text-lg sm:text-2xl lg:text-3xl font-black text-orange-600 tabular-nums leading-tight">x1
                     </div>
                 </div>
                 <div class="game-hud-cell bg-emerald-50 border border-emerald-200/80 rounded-xl sm:rounded-2xl py-1 sm:py-1.5 px-2">
-                    <div class="text-[10px] sm:text-xs font-bold text-emerald-700">📦 คลังขยะ</div>
+                    <div id="hudDeckLabel" class="text-[10px] sm:text-xs font-bold text-emerald-700">📦 คลังขยะ</div>
                     <div id="cycleProgressDisplay"
                         class="text-sm sm:text-xl lg:text-2xl font-black text-emerald-700 tabular-nums leading-tight">
                         0/100</div>
@@ -387,7 +392,7 @@
                     <div id="itemEmoji" class="game-card-emoji animate-emoji-bounce text-7xl sm:text-8xl leading-none drop-shadow-md shrink-0">🧴</div>
                     <div class="flex flex-col gap-0.5 min-w-0">
                         <div id="itemName" class="text-xl sm:text-2xl lg:text-3xl font-extrabold text-slate-800 leading-snug">ขวดน้ำดื่มพลาสติก PET</div>
-                        <div class="text-[11px] sm:text-xs font-semibold text-slate-400">เลือกถังขยะด้านล่างเพื่อทิ้งให้ถูกประเภท</div>
+                        <div id="cardSubHint" class="text-[11px] sm:text-xs font-semibold text-slate-400">เลือกถังขยะด้านล่างเพื่อทิ้งให้ถูกประเภท</div>
                     </div>
                 </div>
             </div>
@@ -399,7 +404,7 @@
             <button data-bin="organic" onclick="handleBinTap('organic')"
                 class="bin-btn group flex flex-col items-center justify-end cursor-pointer focus:outline-none">
                 <div class="text-center leading-tight mb-1">
-                    <div class="text-[11px] sm:text-sm lg:text-base font-extrabold text-emerald-900 whitespace-nowrap">
+                    <div id="binTitleOrganic" class="text-[11px] sm:text-sm lg:text-base font-extrabold text-emerald-900 whitespace-nowrap">
                         ถังขยะอินทรีย์</div>
                     <div class="text-[9px] sm:text-[11px] font-bold text-emerald-700 tracking-wider uppercase">ORGANIC
                     </div>
@@ -421,7 +426,7 @@
                     <path d="M30 48 L36 127" stroke="#4ADE80" stroke-width="4" stroke-linecap="round" opacity="0.55" />
                     <path d="M84 48 L80 127" stroke="#15803D" stroke-width="4" stroke-linecap="round" opacity="0.55" />
                     <!-- Front Label -->
-                    <text x="60" y="72" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="800"
+                    <text id="binSvgOrganic" x="60" y="72" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="800"
                         font-family="Prompt, sans-serif">ขยะอินทรีย์</text>
                     <!-- Cute Icons: Banana peel & Apple core -->
                     <g transform="translate(30, 82)">
@@ -459,7 +464,7 @@
             <button data-bin="recycle" onclick="handleBinTap('recycle')"
                 class="bin-btn group flex flex-col items-center justify-end cursor-pointer focus:outline-none">
                 <div class="text-center leading-tight mb-1">
-                    <div class="text-[11px] sm:text-sm lg:text-base font-extrabold text-sky-950 whitespace-nowrap">
+                    <div id="binTitleRecycle" class="text-[11px] sm:text-sm lg:text-base font-extrabold text-sky-950 whitespace-nowrap">
                         ถังขยะรีไซเคิล</div>
                     <div class="text-[9px] sm:text-[11px] font-bold text-amber-600 tracking-wider uppercase">RECYCLE
                     </div>
@@ -481,7 +486,7 @@
                     <path d="M30 48 L36 127" stroke="#60A5FA" stroke-width="4" stroke-linecap="round" opacity="0.55" />
                     <path d="M84 48 L80 127" stroke="#1D4ED8" stroke-width="4" stroke-linecap="round" opacity="0.55" />
                     <!-- Front Label -->
-                    <text x="60" y="72" text-anchor="middle" fill="#FFFFFF" font-size="13.5" font-weight="800"
+                    <text id="binSvgRecycle" x="60" y="72" text-anchor="middle" fill="#FFFFFF" font-size="13.5" font-weight="800"
                         font-family="Prompt, sans-serif">ขยะรีไซเคิล</text>
                     <!-- Cute Icons: Plastic Bottle, Paper & Aluminum Can -->
                     <g transform="translate(28, 82)">
@@ -523,7 +528,7 @@
             <button data-bin="general" onclick="handleBinTap('general')"
                 class="bin-btn group flex flex-col items-center justify-end cursor-pointer focus:outline-none">
                 <div class="text-center leading-tight mb-1">
-                    <div class="text-[11px] sm:text-sm lg:text-base font-extrabold text-slate-900 whitespace-nowrap">
+                    <div id="binTitleGeneral" class="text-[11px] sm:text-sm lg:text-base font-extrabold text-slate-900 whitespace-nowrap">
                         ถังขยะทั่วไป</div>
                     <div class="text-[9px] sm:text-[11px] font-bold text-slate-600 tracking-wider uppercase">GENERAL
                     </div>
@@ -545,7 +550,7 @@
                     <path d="M30 48 L36 127" stroke="#94A3B8" stroke-width="4" stroke-linecap="round" opacity="0.45" />
                     <path d="M84 48 L80 127" stroke="#334155" stroke-width="4" stroke-linecap="round" opacity="0.55" />
                     <!-- Front Label -->
-                    <text x="60" y="72" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="800"
+                    <text id="binSvgGeneral" x="60" y="72" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="800"
                         font-family="Prompt, sans-serif">ขยะทั่วไป</text>
                     <!-- Cute Icons: Snack wrapper & Plastic bag -->
                     <g transform="translate(30, 82)">
@@ -578,7 +583,7 @@
             <button data-bin="hazardous" onclick="handleBinTap('hazardous')"
                 class="bin-btn group flex flex-col items-center justify-end cursor-pointer focus:outline-none">
                 <div class="text-center leading-tight mb-1">
-                    <div class="text-[11px] sm:text-sm lg:text-base font-extrabold text-red-900 whitespace-nowrap">
+                    <div id="binTitleHazardous" class="text-[11px] sm:text-sm lg:text-base font-extrabold text-red-900 whitespace-nowrap">
                         ถังขยะอันตราย</div>
                     <div class="text-[9px] sm:text-[11px] font-bold text-red-600 tracking-wider uppercase">HAZARDOUS
                     </div>
@@ -600,7 +605,7 @@
                     <path d="M30 48 L36 127" stroke="#F87171" stroke-width="4" stroke-linecap="round" opacity="0.55" />
                     <path d="M84 48 L80 127" stroke="#B91C1C" stroke-width="4" stroke-linecap="round" opacity="0.55" />
                     <!-- Front Label -->
-                    <text x="60" y="72" text-anchor="middle" fill="#FFFFFF" font-size="13.5" font-weight="800"
+                    <text id="binSvgHazardous" x="60" y="72" text-anchor="middle" fill="#FFFFFF" font-size="13.5" font-weight="800"
                         font-family="Prompt, sans-serif">ขยะอันตราย</text>
                     <!-- Cute Icons: Battery, Spray Can & Light Bulb -->
                     <g transform="translate(27, 83)">
@@ -651,7 +656,7 @@
             </button>
             <button onclick="openSettingsModal()"
                 class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/95 hover:bg-white text-slate-800 font-bold text-xs sm:text-sm shadow active:scale-95 transition cursor-pointer">
-                <span>⚙️</span> ตั้งค่า
+                <span>⚙️</span> <span id="footerSettingsLabel">ตั้งค่า</span>
             </button>
             <button id="soundToggleBtn" onclick="toggleSound()"
                 class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/95 hover:bg-white text-slate-800 font-bold text-xs sm:text-sm shadow active:scale-95 transition cursor-pointer">
@@ -660,11 +665,11 @@
             </button>
             <button onclick="openHowToModal()"
                 class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/95 hover:bg-white text-slate-800 font-bold text-xs sm:text-sm shadow active:scale-95 transition cursor-pointer">
-                <span>ℹ️</span> วิธีเล่น
+                <span>ℹ️</span> <span id="footerHowToLabel">วิธีเล่น</span>
             </button>
         </div>
         <div class="text-[10px] sm:text-xs font-semibold text-emerald-100 tracking-wide">
-            IPSR ZERO WASTE CHALLENGE • v1.0.2
+            IPSR ZERO WASTE CHALLENGE • v1.1.0
         </div>
     </footer>
 
@@ -673,7 +678,13 @@
     <section id="startScreen"
         class="fixed inset-0 flex flex-col items-center justify-center p-4 sm:p-6 z-40 bg-emerald-950/10 backdrop-blur-sm overflow-y-auto">
         <div
-            class="max-w-3xl w-full bg-white/95 rounded-3xl shadow-2xl border-2 border-emerald-100 p-6 sm:p-8 flex flex-col items-center text-center gap-4 sm:gap-5 my-auto">
+            class="max-w-3xl w-full bg-white/95 rounded-3xl shadow-2xl border-2 border-emerald-100 p-6 sm:p-8 flex flex-col items-center text-center gap-4 sm:gap-5 my-auto relative">
+            <!-- Language Flag Toggle (Top-Right of Start Card) -->
+            <button type="button" onclick="toggleLanguage()" title="Switch Language (TH / EN)"
+                class="lang-toggle-btn absolute top-4 right-4 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-100 hover:bg-emerald-50 border border-slate-200 hover:border-emerald-300 text-slate-700 font-extrabold text-xs sm:text-sm shadow-sm active:scale-95 transition cursor-pointer">
+                <span class="lang-flag-slot w-5 h-3.5 inline-flex items-center justify-center rounded-[2px] overflow-hidden shadow-xs shrink-0"></span>
+                <span class="lang-code-label">TH</span>
+            </button>
             <!-- Official Logo Pill on Start Screen -->
             <div class="flex items-center justify-center">
                 <img src="logo-internal.png" alt="มหาวิทยาลัยมหิดล สถาบันวิจัยประชากรและสังคม"
@@ -692,11 +703,11 @@
             </div>
 
             <div class="flex flex-wrap items-center justify-center gap-2">
-                <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs sm:text-sm font-bold">♻️
+                <span id="startBadgeItems" class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs sm:text-sm font-bold">♻️
                     คลังขยะ 100 รายการ</span>
-                <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs sm:text-sm font-bold">⏱️ เวลา <span id="startDurationLabel">60</span>
+                <span id="startBadgeTime" class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs sm:text-sm font-bold">⏱️ เวลา <span id="startDurationLabel">60</span>
                     วินาที</span>
-                <span class="px-3 py-1 rounded-full bg-sky-100 text-sky-800 text-xs sm:text-sm font-bold">🎯 เล่นแล้ว
+                <span id="startBadgeSeen" class="px-3 py-1 rounded-full bg-sky-100 text-sky-800 text-xs sm:text-sm font-bold">🎯 เล่นแล้ว
                     <span id="startSeenCount">0</span>/100</span>
             </div>
 
@@ -705,28 +716,28 @@
                 class="w-full max-w-md sm:max-w-lg h-auto object-contain drop-shadow-sm">
 
             <div class="space-y-1">
-                <h2 class="text-xl sm:text-3xl font-black text-emerald-700">พร้อมแยกขยะท้าเวลาหรือยัง?</h2>
-                <p class="text-sm sm:text-base text-slate-600 font-medium">เลือกถังขยะด้านล่างเพื่อทิ้งให้ถูกประเภท</p>
+                <h2 id="startHeading" class="text-xl sm:text-3xl font-black text-emerald-700">พร้อมแยกขยะท้าเวลาหรือยัง?</h2>
+                <p id="startSubHeading" class="text-sm sm:text-base text-slate-600 font-medium">เลือกถังขยะด้านล่างเพื่อทิ้งให้ถูกประเภท</p>
             </div>
 
             <div
                 class="w-full max-w-md bg-amber-50 border border-amber-200 rounded-2xl px-4 py-2.5 flex items-center justify-between gap-2 text-xs sm:text-sm">
-                <span class="font-bold text-amber-800">👑 สถิติสูงสุดตอนนี้:</span>
+                <span id="startTopScoreLabel" class="font-bold text-amber-800">👑 สถิติสูงสุดตอนนี้:</span>
                 <span id="topScorePreview" class="font-extrabold text-amber-900 truncate">ยังไม่มีผู้เล่น —
                     มาเป็นคนแรกเลย!</span>
             </div>
 
-            <button onclick="startGame()"
+            <button id="startPlayBtn" onclick="startGame()"
                 class="animate-pulse-slow w-full max-w-sm py-4 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 active:scale-95 text-white font-extrabold text-2xl sm:text-3xl shadow-xl shadow-emerald-500/30 transition cursor-pointer">
                 เริ่มเกมเลย! 🚀
             </button>
 
             <div class="flex flex-wrap items-center justify-center gap-2 text-xs sm:text-sm">
-                <button onclick="openLeaderboardModal()"
+                <button id="startLbBtn" onclick="openLeaderboardModal()"
                     class="px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold transition cursor-pointer">
                     📊 จัดอันดับ
                 </button>
-                <button onclick="openSettingsModal()"
+                <button id="startSettingsBtn" onclick="openSettingsModal()"
                     class="px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold transition cursor-pointer">
                     ⚙️ ตั้งค่าเกม
                 </button>
@@ -741,7 +752,7 @@
             class="max-w-2xl w-full bg-white rounded-3xl shadow-2xl border-2 border-emerald-100 p-5 sm:p-7 flex flex-col items-center text-center gap-3.5 my-auto max-h-[94vh] overflow-y-auto custom-scroll">
             <div id="rankEmoji" class="text-5xl sm:text-6xl">🏆</div>
             <div>
-                <div class="text-xs sm:text-sm font-bold text-slate-400 uppercase tracking-wider">หมดเวลาแล้ว!
+                <div id="endTimeUpLabel" class="text-xs sm:text-sm font-bold text-slate-400 uppercase tracking-wider">หมดเวลาแล้ว!
                     ระดับของคุณคือ</div>
                 <h2 id="rankTitle" class="text-2xl sm:text-3xl font-extrabold text-emerald-600 mt-0.5">ฮีโร่ Zero Waste
                 </h2>
@@ -749,22 +760,22 @@
 
             <div class="grid grid-cols-3 gap-2.5 w-full">
                 <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-2.5">
-                    <div class="text-[11px] font-bold text-emerald-700">คะแนนรวม</div>
+                    <div id="endScoreLabel" class="text-[11px] font-bold text-emerald-700">คะแนนรวม</div>
                     <div id="finalScore" class="text-xl sm:text-2xl font-black text-emerald-600 tabular-nums">0</div>
                 </div>
                 <div class="bg-sky-50 border border-sky-200 rounded-2xl p-2.5">
-                    <div class="text-[11px] font-bold text-sky-700">ความแม่นยำ</div>
+                    <div id="endAccuracyLabel" class="text-[11px] font-bold text-sky-700">ความแม่นยำ</div>
                     <div id="finalAccuracy" class="text-xl sm:text-2xl font-black text-sky-600 tabular-nums">0%</div>
                 </div>
                 <div class="bg-amber-50 border border-amber-200 rounded-2xl p-2.5">
-                    <div class="text-[11px] font-bold text-amber-700">คอมโบสูงสุด</div>
+                    <div id="endMaxComboLabel" class="text-[11px] font-bold text-amber-700">คอมโบสูงสุด</div>
                     <div id="finalMaxCombo" class="text-xl sm:text-2xl font-black text-amber-600 tabular-nums">x1</div>
                 </div>
             </div>
 
             <!-- Missed Items Review -->
             <div id="missedSection" class="w-full text-left bg-red-50/80 border border-red-200 rounded-2xl p-3 hidden">
-                <div class="text-xs sm:text-sm font-bold text-red-700 mb-1.5">
+                <div id="missedHeaderLabel" class="text-xs sm:text-sm font-bold text-red-700 mb-1.5">
                     📌 ทบทวนขยะที่ตอบพลาด (<span id="missedCount">0</span> รายการ)
                 </div>
                 <div id="missedItemsList"
@@ -791,7 +802,7 @@
                 <div id="leaderboardList" class="custom-scroll max-h-36 overflow-y-auto space-y-1.5 pr-1"></div>
             </div>
 
-            <button onclick="startGame()"
+            <button id="playAgainBtn" onclick="startGame()"
                 class="w-full py-3.5 sm:py-4 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 active:scale-95 text-white font-extrabold text-xl sm:text-2xl shadow-lg shadow-emerald-500/30 transition cursor-pointer">
                 เล่นใหม่อีกครั้ง 🔄
             </button>
@@ -814,9 +825,9 @@
             </div>
             <div id="modalLeaderboardList" class="space-y-2 max-h-64 overflow-y-auto custom-scroll"></div>
             <div class="flex gap-2">
-                <button onclick="closeLeaderboardModal(); openSettingsModal();"
+                <button id="modalLbSettingsBtn" onclick="closeLeaderboardModal(); openSettingsModal();"
                     class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm cursor-pointer shrink-0">⚙️ ตั้งค่า</button>
-                <button onclick="closeLeaderboardModal()"
+                <button id="modalLbCloseBtn" onclick="closeLeaderboardModal()"
                     class="flex-1 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold cursor-pointer">ปิดหน้าต่าง</button>
             </div>
         </div>
@@ -829,8 +840,8 @@
             class="max-w-lg w-full bg-white rounded-3xl shadow-2xl border-2 border-emerald-100 p-5 sm:p-6 flex flex-col gap-4 my-auto max-h-[92vh] overflow-y-auto custom-scroll">
             <div class="flex items-center justify-between">
                 <div>
-                    <h3 class="text-xl font-extrabold text-emerald-700">⚙️ ตั้งค่าเกม (Settings)</h3>
-                    <p class="text-xs text-slate-500 font-medium">บันทึกค่าไว้ในเบราว์เซอร์นี้ (LocalStorage)</p>
+                    <h3 id="settingsTitle" class="text-xl font-extrabold text-emerald-700">⚙️ ตั้งค่าเกม (Settings)</h3>
+                    <p id="settingsSubtitle" class="text-xs text-slate-500 font-medium">บันทึกค่าไว้ในเบราว์เซอร์นี้ (LocalStorage)</p>
                 </div>
                 <button onclick="closeSettingsModal()"
                     class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 font-bold text-slate-600 cursor-pointer shrink-0">✕</button>
@@ -839,7 +850,7 @@
             <!-- 1. Game Duration -->
             <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-2.5">
                 <div class="flex items-center justify-between">
-                    <label for="settingDurationInput" class="text-sm font-extrabold text-slate-700">⏱️ เวลาเล่นต่อรอบ (วินาที)</label>
+                    <label id="settingDurationLabel" for="settingDurationInput" class="text-sm font-extrabold text-slate-700">⏱️ เวลาเล่นต่อรอบ (วินาที)</label>
                     <span id="settingDurationPreview" class="text-xs font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full">60 วิ</span>
                 </div>
                 <div class="grid grid-cols-5 gap-1.5">
@@ -855,18 +866,18 @@
                         class="duration-preset-btn py-2 rounded-xl border text-xs sm:text-sm font-bold transition cursor-pointer">120 วิ</button>
                 </div>
                 <div class="flex items-center gap-2">
-                    <span class="text-xs font-semibold text-slate-500">กำหนดเอง:</span>
+                    <span id="settingCustomDurationLabel" class="text-xs font-semibold text-slate-500">กำหนดเอง:</span>
                     <input id="settingDurationInput" type="number" min="10" max="300" step="5"
                         oninput="onCustomDurationInput()"
                         class="w-24 px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-400">
-                    <span class="text-xs text-slate-500">วินาที (10–300)</span>
+                    <span id="settingCustomDurationUnit" class="text-xs text-slate-500">วินาที (10–300)</span>
                 </div>
             </div>
 
             <!-- 2. Leaderboard Retention Days -->
             <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-2.5">
                 <div class="flex items-center justify-between">
-                    <label for="settingRetentionInput" class="text-sm font-extrabold text-slate-700">📅 ระยะเวลาเก็บสถิติ (Leaderboard)</label>
+                    <label id="settingRetentionLabel" for="settingRetentionInput" class="text-sm font-extrabold text-slate-700">📅 ระยะเวลาเก็บสถิติ (Leaderboard)</label>
                     <span id="settingRetentionPreview" class="text-xs font-bold text-amber-700 bg-amber-100 px-2 py-0.5 rounded-full">เก็บถาวร</span>
                 </div>
                 <div class="grid grid-cols-3 sm:grid-cols-6 gap-1.5">
@@ -884,18 +895,18 @@
                         class="retention-preset-btn py-2 rounded-xl border text-xs font-bold transition cursor-pointer">30 วัน</button>
                 </div>
                 <div class="flex items-center gap-2">
-                    <span class="text-xs font-semibold text-slate-500">กำหนดเอง:</span>
+                    <span id="settingCustomRetentionLabel" class="text-xs font-semibold text-slate-500">กำหนดเอง:</span>
                     <input id="settingRetentionInput" type="number" min="0" max="365" step="1"
                         oninput="onCustomRetentionInput()"
                         class="w-24 px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-400">
-                    <span class="text-xs text-slate-500">วัน (0 = เก็บถาวร)</span>
+                    <span id="settingCustomRetentionUnit" class="text-xs text-slate-500">วัน (0 = เก็บถาวร)</span>
                 </div>
             </div>
 
             <!-- 3. Wrong Answer Penalty & Top N -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-2">
-                    <label for="settingPenaltySelect" class="block text-sm font-extrabold text-slate-700">⚠️ ตอบผิดหักเวลา</label>
+                    <label id="settingPenaltyLabel" for="settingPenaltySelect" class="block text-sm font-extrabold text-slate-700">⚠️ ตอบผิดหักเวลา</label>
                     <select id="settingPenaltySelect"
                         class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-400">
                         <option value="0">ไม่หักเวลา (0 วินาที)</option>
@@ -906,7 +917,7 @@
                     </select>
                 </div>
                 <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-2">
-                    <label for="settingMaxRankSelect" class="block text-sm font-extrabold text-slate-700">🏆 จำนวนอันดับที่เก็บ</label>
+                    <label id="settingMaxRankLabel" for="settingMaxRankSelect" class="block text-sm font-extrabold text-slate-700">🏆 จำนวนอันดับที่เก็บ</label>
                     <select id="settingMaxRankSelect"
                         class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-400">
                         <option value="5">TOP 5 (ค่าเริ่มต้น)</option>
@@ -918,23 +929,23 @@
             <!-- Utility Actions -->
             <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-100">
                 <div class="flex items-center gap-2">
-                    <button type="button" onclick="clearAllLeaderboard()"
+                    <button id="settingsClearBtn" type="button" onclick="clearAllLeaderboard()"
                         class="px-3 py-2 rounded-xl bg-red-50 hover:bg-red-100 border border-red-200 text-red-700 font-bold text-xs transition cursor-pointer">
                         🗑️ ล้างสถิติ
                     </button>
-                    <button type="button" onclick="resetSettingsToDefault()"
+                    <button id="settingsResetBtn" type="button" onclick="resetSettingsToDefault()"
                         class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition cursor-pointer">
                         ↺ คืนค่าเริ่มต้น
                     </button>
                 </div>
-                <div class="text-[11px] font-semibold text-slate-400">v1.0.2</div>
+                <div class="text-[11px] font-semibold text-slate-400">v1.1.0</div>
             </div>
 
             <!-- Save / Close -->
             <div class="flex gap-2">
-                <button type="button" onclick="closeSettingsModal()"
+                <button id="settingsCancelBtn" type="button" onclick="closeSettingsModal()"
                     class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold cursor-pointer">ยกเลิก</button>
-                <button type="button" onclick="saveSettingsFromModal()"
+                <button id="settingsSaveBtn" type="button" onclick="saveSettingsFromModal()"
                     class="flex-1 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-extrabold shadow-md transition cursor-pointer">
                     💾 บันทึกการตั้งค่า
                 </button>
@@ -953,18 +964,18 @@
         <div
             class="max-w-md w-full bg-white rounded-3xl shadow-2xl border-2 border-emerald-100 p-6 flex flex-col gap-3.5">
             <div class="flex items-center justify-between">
-                <h3 class="text-xl font-extrabold text-emerald-700">ℹ️ วิธีเล่น</h3>
+                <h3 id="howToTitle" class="text-xl font-extrabold text-emerald-700">ℹ️ วิธีเล่น</h3>
                 <button onclick="closeHowToModal()"
                     class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 font-bold text-slate-600 cursor-pointer">✕</button>
             </div>
-            <ul class="text-sm text-slate-700 space-y-2 list-disc pl-5 leading-relaxed">
+            <ul id="howToList" class="text-sm text-slate-700 space-y-2 list-disc pl-5 leading-relaxed">
                 <li><b>เลือกถังขยะด้านล่าง</b> ทั้ง 4 ประเภทเพื่อทิ้งให้ถูกประเภท</li>
                 <li>ตอบถูกได้คะแนน <b>+10 × คอมโบ</b> (สูงสุด x10) พร้อมทิปรักษ์โลก</li>
                 <li>ตอบผิดจะ<span id="howToPenaltyText">โดนหักเวลา <b>-2 วินาที</b></span> และรีเซ็ตคอมโบกลับเป็น x1</li>
                 <li>เกมมีคลังขยะมากถึง <b>100 รายการ</b> และใช้ระบบสุ่มไม่ซ้ำต่อเนื่องข้ามรอบ</li>
                 <li>กดปุ่ม <b>⚙️ ตั้งค่า</b> เพื่อปรับเวลาเล่นต่อรอบและจำนวนวันเก็บสถิติได้</li>
             </ul>
-            <button onclick="closeHowToModal()"
+            <button id="howToCloseBtn" onclick="closeHowToModal()"
                 class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold cursor-pointer mt-1">เข้าใจแล้ว!</button>
         </div>
     </div>
@@ -1428,12 +1439,336 @@
             { id: 'h25', name: 'ไฟแช็กแก๊สใช้แล้ว', emoji: '🔥', type: 'hazardous', tip: 'อาจยังมีแก๊สไวไฟตกค้าง เสี่ยงลุกไหม้หรือระเบิดในรถเก็บขยะ' }
         ];
 
-        const BIN_LABELS = {
-            organic: 'ถังขยะอินทรีย์ (สีเขียว)',
-            recycle: 'ถังขยะรีไซเคิล (ฟ้า-เหลือง)',
-            general: 'ถังขยะทั่วไป (สีน้ำเงินเข้ม/เทา)',
-            hazardous: 'ถังขยะอันตราย (สีแดง)'
+        const BIN_LABELS_I18N = {
+            th: {
+                organic: 'ถังขยะอินทรีย์ (สีเขียว)',
+                recycle: 'ถังขยะรีไซเคิล (ฟ้า-เหลือง)',
+                general: 'ถังขยะทั่วไป (สีน้ำเงินเข้ม/เทา)',
+                hazardous: 'ถังขยะอันตราย (สีแดง)'
+            },
+            en: {
+                organic: 'Organic Bin (Green)',
+                recycle: 'Recycle Bin (Blue-Yellow)',
+                general: 'General Bin (Gray/Blue)',
+                hazardous: 'Hazardous Bin (Red)'
+            }
         };
+
+        const ITEMS_EN = {
+            // Organic (25)
+            o01: ['Leftover Rice', 'Compost it in the organic bin to make fertilizer or biogas.'],
+            o02: ['Banana Peel', 'Decomposes quickly and adds potassium to compost soil.'],
+            o03: ['Fish Bones', 'Keep animal food scraps in the green bin away from recyclables.'],
+            o04: ['Coffee Grounds', 'Dry them to absorb odors or mix into potting soil.'],
+            o05: ['Banana Leaf', 'Natural plant material that decomposes 100% in the organic bin.'],
+            o06: ['Eggshells', 'Crushed eggshells add valuable calcium to garden soil.'],
+            o07: ['Vegetable Scraps', 'Composting veggie scraps reduces landfill methane emissions.'],
+            o08: ['Orange Peel', 'Can be fermented into fragrant eco-enzyme cleaner.'],
+            o09: ['Chicken Bones', 'Biodegradable food waste—toss it in the green organic bin.'],
+            o10: ['Leftover Bread', 'Stale bread can be composted in the organic waste bin.'],
+            o11: ['Wilted Flowers', 'Fresh flowers are natural organic waste that breaks down easily.'],
+            o12: ['Dry Leaves', 'Great carbon source for healthy compost piles.'],
+            o13: ['Paper Tea Bag', 'Remove the staple and compost the paper tea bag directly.'],
+            o14: ['Shrimp Shells', 'Rich in chitosan, beneficial for nutrient-dense compost.'],
+            o15: ['Fruit Seeds', 'Naturally biodegradable—dispose of them in the green bin.'],
+            o16: ['Leftover Noodles', 'Drain the broth first to reduce odor and leachate.'],
+            o17: ['Spoiled Cake', 'Separate from packaging before tossing into the organic bin.'],
+            o18: ['Durian Husk', 'Plant waste that can be composted or turned into biochar.'],
+            o19: ['Corn Cob', 'Natural biomass material suitable for the organic bin.'],
+            o20: ['Seafood Scraps', 'Put in a sealed green bin for composting.'],
+            o21: ['Watermelon Rind', 'Juicy fruit rinds break down rapidly in compost.'],
+            o22: ['Strained Soup Solids', 'Dispose of only strained food solids in the green bin.'],
+            o23: ['Small Twigs', 'Helps aerate compost piles for faster breakdown.'],
+            o24: ['Mango Peel', 'Local fruit scraps belong in the green organic bin.'],
+            o25: ['Spoiled Bean Sprouts', 'Rotting veggies can be composted back into soil nutrients.'],
+            // Recycle (25)
+            r01: ['PET Water Bottle', 'Rinse before recycling—can be turned into polyester fiber!'],
+            r02: ['Soda Can', 'Recycling aluminum saves up to 95% of energy!'],
+            r03: ['Cardboard Box', 'Remove tape and flatten to save storage space.'],
+            r04: ['Clear Glass Bottle', 'Glass can be recycled endlessly without losing quality.'],
+            r05: ['Used A4 Paper', 'Use both sides before recycling to help save trees.'],
+            r06: ['Aluminum Can', 'Rinse and crush flat for easier smelting and recycling.'],
+            r07: ['Rinsed UHT Milk Carton', 'Cut, rinse, dry, and flatten to recycle into eco-roof sheets.'],
+            r08: ['HDPE Plastic Jug', 'Rinse clean milk or detergent jugs before recycling.'],
+            r09: ['Plastic Bottle Caps', 'Collect clean caps to melt into new everyday items.'],
+            r10: ['Beer Can', 'Empty completely and flatten before placing in recycle bin.'],
+            r11: ['Shampoo Bottle', 'Rinse out leftover soap inside, then recycle.'],
+            r12: ['Scrap Metal', 'Metal is highly valuable and infinitely recyclable in industry.'],
+            r13: ['Old Newspapers', 'Bundle dry papers together to save fresh wood pulp.'],
+            r14: ['Magazines', 'Clean, dry printed paper belongs in the recycle bin.'],
+            r15: ['Soy Milk Carton', 'Rinse and flatten to recycle into artificial wood boards.'],
+            r16: ['Glass Sauce Bottle', 'Rinse sauce residue clean and avoid breaking the glass.'],
+            r17: ['Rinsed Tin Can', 'Wash off oil and tuck the sharp lid safely inside.'],
+            r18: ['Old CD / DVD', 'Polycarbonate discs can be sent to specialized recyclers.'],
+            r19: ['Corrugated Cardboard', 'Strong dry fibers make corrugated boxes ideal for recycling.'],
+            r20: ['Clean Plastic Carrier Bag', 'Fold dry, clean bags for flexible plastic recycling drives.'],
+            r21: ['Rinsed Clear Plastic Cup', 'Rinse drink residue and separate the straw before recycling.'],
+            r22: ['Rinsed Plastic Straws', 'Collect clean straws for upcycling into pillows or pellets.'],
+            r23: ['Glass Perfume Bottle', 'Remove the spray pump; the glass body is recyclable.'],
+            r24: ['Empty Aerosol Can', 'Ensure all pressure and chemicals are gone before recycling.'],
+            r25: ['Rinsed PP Food Container', 'Wash off grease; sturdy PP plastic recycles very well.'],
+            // General (25)
+            g01: ['Oily Curry Plastic Bag', 'Grease-stained plastic is hard to recycle—use general bin.'],
+            g02: ['Foam Food Box', 'Styrofoam rarely gets recycled; bring a reusable container instead.'],
+            g03: ['Foil Snack Wrapper', 'Multi-layer foil plastic cannot be separated easily.'],
+            g04: ['Coated Paper Coffee Cup', 'Lined with waterproof film—cannot be recycled as paper.'],
+            g05: ['Used Tissue Paper', 'Short fibers contaminated with dirt go in the general bin.'],
+            g06: ['Used Wooden Chopsticks', 'Soiled with food and broth—dispose in the general bin.'],
+            g07: ['Dirty Plastic Cutlery', 'Greasy single-use cutlery belongs in general waste.'],
+            g08: ['Face Mask (Non-infectious)', 'Fold, seal in a small bag, and toss in the general bin.'],
+            g09: ['Instant Noodle Wrapper', 'Multi-layer composite packaging goes in general waste.'],
+            g10: ['Empty Toothpaste Tube', 'Made of mixed laminated layers that cannot be recycled.'],
+            g11: ['Old Toothbrush', 'Mixed nylon bristles and plastic handle go in general waste.'],
+            g12: ['Old Dish Sponge', 'Synthetic foam traps grease and cannot be recycled.'],
+            g13: ['Bread Bag', 'Bags with residue or tight stickers usually go in general waste.'],
+            g14: ['Stickers / Adhesive Tape', 'Glue ruins paper recycling pulping machines.'],
+            g15: ['Thermal Receipt Paper', 'Coated with BPA chemicals—never mix with paper recycling.'],
+            g16: ['Candy Wrapper', 'Too small for standard recycling sorting systems.'],
+            g17: ['Food-Stained Hot Bag', 'Plastic bags with curry stains cannot be recycled.'],
+            g18: ['3-in-1 Coffee Sachet', 'Tiny foil-laminated packets go in the general bin.'],
+            g19: ['Torn Old Rags', 'If too worn to donate or reuse, toss in general waste.'],
+            g20: ['Nylon Tea Bag', 'Synthetic mesh tea bags do not compost—use general bin.'],
+            g21: ['Used Cotton Swabs', 'Contaminated personal hygiene items go in general waste.'],
+            g22: ['Rubber Bands', 'Too small and often oily—not practical to recycle.'],
+            g23: ['Cigarette Butt', 'Fully extinguish before tossing in general waste, never drains.'],
+            g24: ['Greasy Pizza Box', 'Oil-soaked cardboard cannot be recycled into new paper.'],
+            g25: ['Waxed Soda Paper Cup', 'Wax/plastic lining prevents paper recycling.'],
+            // Hazardous (25)
+            h01: ['AA / AAA Batteries', 'Contain heavy metals like lead and mercury—red bin only!'],
+            h02: ['Fluorescent Tube', 'Contains toxic mercury vapor—wrap before hazardous disposal.'],
+            h03: ['Swollen Phone Battery', 'Fire risk! Drop off at an official E-Waste collection point.'],
+            h04: ['Insecticide Spray Can', 'Pressurized and toxic—never puncture or burn.'],
+            h05: ['Toilet Cleaner Bottle', 'Strong corrosive chemicals require hazardous disposal.'],
+            h06: ['Expired Medicine', 'Never flush down toilets—return to a hospital or pharmacy.'],
+            h07: ['Broken Mercury Thermometer', 'Toxic mercury vapor—seal tightly in a container for red bin.'],
+            h08: ['Broken LED Bulb', 'Contains electronics and heavy metals—dispose as E-Waste.'],
+            h09: ['Spray Paint Can', 'Flammable solvents and toxic pigments are hazardous waste.'],
+            h10: ['Old Power Bank', 'High-capacity lithium battery can catch fire if crushed.'],
+            h11: ['Broken Charger / Cable', 'Electronic waste (E-Waste)—drop off at a safe e-waste point.'],
+            h12: ['Circuit Board (PCB)', 'Contains lead and hazardous chemicals—recycle as E-Waste.'],
+            h13: ['Used Motor Oil', 'Never pour into drains or soil—severely pollutes water.'],
+            h14: ['Super Glue / Chemical Glue', 'Toxic volatile chemicals—cap tightly for hazardous bin.'],
+            h15: ['Bleach Bottle', 'Concentrated chlorine is corrosive and toxic—red bin only.'],
+            h16: ['Button Cell Battery', 'High mercury content and very dangerous if swallowed.'],
+            h17: ['Car Battery', 'Contains sulfuric acid and lead—return to specialized dealers.'],
+            h18: ['CFL Compact Bulb', 'Contains mercury and gas—wrap carefully to avoid breaking.'],
+            h19: ['Rat Poison / Pesticides', 'Lethal to humans and animals—requires hazardous disposal.'],
+            h20: ['Nail Polish / Remover', 'Contains flammable acetone and chemical solvents.'],
+            h21: ['Bloody Bandage', 'Infectious waste must be sealed in a red biohazard bag.'],
+            h22: ['Used Syringe / Needle', 'Place in a puncture-proof container for medical disposal.'],
+            h23: ['Printer Toner Cartridge', 'Toner dust is hazardous—return to vendor or hazardous drop-off.'],
+            h24: ['Paint Thinner / Solvent', 'Flammable toxic solvent—never put in general trash.'],
+            h25: ['Used Gas Lighter', 'Residual flammable gas can explode in garbage trucks.']
+        };
+
+        const LANG_STORAGE_KEY = 'ipsr_zero_waste_lang_v1';
+        let currentLang = 'th';
+
+        const FLAG_SVG = {
+            th: `<svg viewBox="0 0 30 20" class="w-full h-full block" aria-hidden="true">
+                <rect width="30" height="20" fill="#A51931"/>
+                <rect y="3.33" width="30" height="13.34" fill="#F4F5F8"/>
+                <rect y="6.67" width="30" height="6.66" fill="#2D2A4A"/>
+            </svg>`,
+            en: `<svg viewBox="0 0 30 20" class="w-full h-full block" aria-hidden="true">
+                <rect width="30" height="20" fill="#012169"/>
+                <path d="M0 0 L30 20 M30 0 L0 20" stroke="#FFFFFF" stroke-width="4"/>
+                <path d="M0 0 L30 20 M30 0 L0 20" stroke="#C8102E" stroke-width="2"/>
+                <path d="M15 0 V20 M0 10 H30" stroke="#FFFFFF" stroke-width="6"/>
+                <path d="M15 0 V20 M0 10 H30" stroke="#C8102E" stroke-width="3.5"/>
+            </svg>`
+        };
+
+        function getBinLabel(type) {
+            return (BIN_LABELS_I18N[currentLang] && BIN_LABELS_I18N[currentLang][type]) || BIN_LABELS_I18N.th[type];
+        }
+
+        function getItemName(item) {
+            if (!item) return '';
+            if (currentLang === 'en' && ITEMS_EN[item.id]) return ITEMS_EN[item.id][0];
+            return item.name;
+        }
+
+        function getItemTip(item) {
+            if (!item) return '';
+            if (currentLang === 'en' && ITEMS_EN[item.id]) return ITEMS_EN[item.id][1];
+            return item.tip;
+        }
+
+        function loadLanguage() {
+            try {
+                const saved = localStorage.getItem(LANG_STORAGE_KEY);
+                currentLang = saved === 'en' ? 'en' : 'th';
+            } catch (e) {
+                currentLang = 'th';
+            }
+            applyLanguage();
+        }
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'th' ? 'en' : 'th';
+            try {
+                localStorage.setItem(LANG_STORAGE_KEY, currentLang);
+            } catch (e) { }
+            applyLanguage();
+        }
+
+        function applyLanguage() {
+            const isEn = currentLang === 'en';
+            document.documentElement.lang = isEn ? 'en' : 'th';
+
+            // Update all flag toggle buttons
+            document.querySelectorAll('.lang-flag-slot').forEach(el => {
+                el.innerHTML = FLAG_SVG[currentLang];
+            });
+            document.querySelectorAll('.lang-code-label').forEach(el => {
+                el.textContent = isEn ? 'EN' : 'TH';
+            });
+
+            // HUD
+            const setTxt = (id, text) => { const el = document.getElementById(id); if (el) el.textContent = text; };
+            setTxt('hudScoreLabel', isEn ? '⭐ Score' : '⭐ คะแนน');
+            setTxt('hudTimerLabel', isEn ? '⏱️ Time (s)' : '⏱️ เวลา (วิ)');
+            setTxt('hudComboLabel', isEn ? '🔥 Combo' : '🔥 คอมโบ');
+            setTxt('hudDeckLabel', isEn ? '📦 Deck' : '📦 คลังขยะ');
+            setTxt('cardSubHint', isEn ? 'Tap or drag to the right bin below' : 'เลือกถังขยะด้านล่างเพื่อทิ้งให้ถูกประเภท');
+
+            // Bins (title & SVG label)
+            setTxt('binTitleOrganic', isEn ? 'Organic Bin' : 'ถังขยะอินทรีย์');
+            setTxt('binTitleRecycle', isEn ? 'Recycle Bin' : 'ถังขยะรีไซเคิล');
+            setTxt('binTitleGeneral', isEn ? 'General Bin' : 'ถังขยะทั่วไป');
+            setTxt('binTitleHazardous', isEn ? 'Hazardous Bin' : 'ถังขยะอันตราย');
+            setTxt('binSvgOrganic', isEn ? 'Organic' : 'ขยะอินทรีย์');
+            setTxt('binSvgRecycle', isEn ? 'Recycle' : 'ขยะรีไซเคิล');
+            setTxt('binSvgGeneral', isEn ? 'General' : 'ขยะทั่วไป');
+            setTxt('binSvgHazardous', isEn ? 'Hazard' : 'ขยะอันตราย');
+
+            // Footer
+            setTxt('footerSettingsLabel', isEn ? 'Settings' : 'ตั้งค่า');
+            setTxt('soundLabel', soundEnabled ? (isEn ? 'Sound On/Off' : 'ปิด/เปิดเสียง') : (isEn ? 'Sound Off' : 'เสียงปิดอยู่'));
+            setTxt('footerHowToLabel', isEn ? 'How to Play' : 'วิธีเล่น');
+
+            // Start Screen
+            setTxt('startBadgeItems', isEn ? '♻️ 100 Waste Items' : '♻️ คลังขยะ 100 รายการ');
+            const startBadgeTime = document.getElementById('startBadgeTime');
+            if (startBadgeTime) {
+                startBadgeTime.innerHTML = isEn
+                    ? `⏱️ <span id="startDurationLabel">${gameSettings.duration}</span> Seconds`
+                    : `⏱️ เวลา <span id="startDurationLabel">${gameSettings.duration}</span> วินาที`;
+            }
+            const startBadgeSeen = document.getElementById('startBadgeSeen');
+            if (startBadgeSeen) {
+                startBadgeSeen.innerHTML = isEn
+                    ? `🎯 Seen <span id="startSeenCount">${recentlySeenIds.size}</span>/100`
+                    : `🎯 เล่นแล้ว <span id="startSeenCount">${recentlySeenIds.size}</span>/100`;
+            }
+            setTxt('startHeading', isEn ? 'Ready for the Zero Waste Challenge?' : 'พร้อมแยกขยะท้าเวลาหรือยัง?');
+            setTxt('startSubHeading', isEn ? 'Sort each item into the correct bin below' : 'เลือกถังขยะด้านล่างเพื่อทิ้งให้ถูกประเภท');
+            setTxt('startTopScoreLabel', isEn ? '👑 Current High Score:' : '👑 สถิติสูงสุดตอนนี้:');
+            setTxt('startPlayBtn', isEn ? 'Start Game! 🚀' : 'เริ่มเกมเลย! 🚀');
+            setTxt('startLbBtn', isEn ? '📊 Leaderboard' : '📊 จัดอันดับ');
+            setTxt('startSettingsBtn', isEn ? '⚙️ Settings' : '⚙️ ตั้งค่าเกม');
+
+            // End Screen
+            setTxt('endTimeUpLabel', isEn ? "Time's Up! Your Rank Is" : 'หมดเวลาแล้ว! ระดับของคุณคือ');
+            setTxt('endScoreLabel', isEn ? 'Total Score' : 'คะแนนรวม');
+            setTxt('endAccuracyLabel', isEn ? 'Accuracy' : 'ความแม่นยำ');
+            setTxt('endMaxComboLabel', isEn ? 'Max Combo' : 'คอมโบสูงสุด');
+            const missedHeader = document.getElementById('missedHeaderLabel');
+            if (missedHeader) {
+                missedHeader.innerHTML = isEn
+                    ? `📌 Review Missed Items (<span id="missedCount">${missedItems.length}</span>)`
+                    : `📌 ทบทวนขยะที่ตอบพลาด (<span id="missedCount">${missedItems.length}</span> รายการ)`;
+            }
+            const playerInput = document.getElementById('playerNameInput');
+            if (playerInput) playerInput.placeholder = isEn ? 'Enter nickname to save score...' : 'ใส่ชื่อเล่นเพื่อบันทึกสถิติ...';
+            const saveBtn = document.getElementById('saveScoreBtn');
+            if (saveBtn) saveBtn.textContent = scoreSaved ? (isEn ? 'Saved ✓' : 'บันทึกแล้ว ✓') : (isEn ? 'Save Name' : 'บันทึกชื่อ');
+            setTxt('playAgainBtn', isEn ? 'Play Again 🔄' : 'เล่นใหม่อีกครั้ง 🔄');
+
+            // Leaderboard Modal
+            setTxt('modalLbSettingsBtn', isEn ? '⚙️ Settings' : '⚙️ ตั้งค่า');
+            setTxt('modalLbCloseBtn', isEn ? 'Close' : 'ปิดหน้าต่าง');
+
+            // Settings Modal
+            setTxt('settingsTitle', isEn ? '⚙️ Game Settings' : '⚙️ ตั้งค่าเกม (Settings)');
+            setTxt('settingsSubtitle', isEn ? 'Saved locally in this browser (LocalStorage)' : 'บันทึกค่าไว้ในเบราว์เซอร์นี้ (LocalStorage)');
+            setTxt('settingDurationLabel', isEn ? '⏱️ Round Duration (seconds)' : '⏱️ เวลาเล่นต่อรอบ (วินาที)');
+            setTxt('settingCustomDurationLabel', isEn ? 'Custom:' : 'กำหนดเอง:');
+            setTxt('settingCustomDurationUnit', isEn ? 'sec (10–300)' : 'วินาที (10–300)');
+            setTxt('settingRetentionLabel', isEn ? '📅 Leaderboard Retention' : '📅 ระยะเวลาเก็บสถิติ (Leaderboard)');
+            setTxt('settingCustomRetentionLabel', isEn ? 'Custom:' : 'กำหนดเอง:');
+            setTxt('settingCustomRetentionUnit', isEn ? 'days (0 = Forever)' : 'วัน (0 = เก็บถาวร)');
+            setTxt('settingPenaltyLabel', isEn ? '⚠️ Wrong Answer Penalty' : '⚠️ ตอบผิดหักเวลา');
+            setTxt('settingMaxRankLabel', isEn ? '🏆 Leaderboard Size' : '🏆 จำนวนอันดับที่เก็บ');
+            setTxt('settingsClearBtn', isEn ? '🗑️ Clear Scores' : '🗑️ ล้างสถิติ');
+            setTxt('settingsResetBtn', isEn ? '↺ Defaults' : '↺ คืนค่าเริ่มต้น');
+            setTxt('settingsCancelBtn', isEn ? 'Cancel' : 'ยกเลิก');
+            setTxt('settingsSaveBtn', isEn ? '💾 Save Settings' : '💾 บันทึกการตั้งค่า');
+
+            document.querySelectorAll('.duration-preset-btn').forEach(btn => {
+                const v = btn.getAttribute('data-duration-preset');
+                btn.textContent = isEn ? `${v}s` : `${v} วิ`;
+            });
+            document.querySelectorAll('.retention-preset-btn').forEach(btn => {
+                const d = parseInt(btn.getAttribute('data-retention-preset'), 10);
+                btn.textContent = d === 0 ? (isEn ? 'Forever' : 'ถาวร') : (isEn ? `${d}d` : `${d} วัน`);
+            });
+            const penaltySel = document.getElementById('settingPenaltySelect');
+            if (penaltySel) {
+                const labels = isEn
+                    ? ['No penalty (0s)', '-1 second', '-2 seconds (Default)', '-3 seconds', '-5 seconds']
+                    : ['ไม่หักเวลา (0 วินาที)', 'หัก 1 วินาที', 'หัก 2 วินาที (ค่าเริ่มต้น)', 'หัก 3 วินาที', 'หัก 5 วินาที'];
+                Array.from(penaltySel.options).forEach((opt, i) => { if (labels[i]) opt.textContent = labels[i]; });
+            }
+            const maxRankSel = document.getElementById('settingMaxRankSelect');
+            if (maxRankSel) {
+                maxRankSel.options[0].textContent = isEn ? 'TOP 5 (Default)' : 'TOP 5 (ค่าเริ่มต้น)';
+                maxRankSel.options[1].textContent = 'TOP 10';
+            }
+
+            // How To Play Modal
+            setTxt('howToTitle', isEn ? 'ℹ️ How to Play' : 'ℹ️ วิธีเล่น');
+            setTxt('howToCloseBtn', isEn ? 'Got it!' : 'เข้าใจแล้ว!');
+            const howToList = document.getElementById('howToList');
+            if (howToList) {
+                const penText = gameSettings.wrongPenalty > 0
+                    ? (isEn ? `deduct <b>-${gameSettings.wrongPenalty}s</b>` : `โดนหักเวลา <b>-${gameSettings.wrongPenalty} วินาที</b>`)
+                    : (isEn ? '<b>no time penalty</b>' : '<b>ไม่โดนหักเวลา</b>');
+                howToList.innerHTML = isEn ? `
+                    <li><b>Tap or drag</b> each waste item into the right bin below.</li>
+                    <li>Correct answers give <b>+10 × Combo</b> (up to x10) plus an eco-tip.</li>
+                    <li>Wrong answers ${penText} and reset your combo to x1.</li>
+                    <li>Includes <b>100 unique waste items</b> with non-repeating shuffle across rounds.</li>
+                    <li>Tap <b>⚙️ Settings</b> to adjust round time and leaderboard retention days.</li>
+                ` : `
+                    <li><b>เลือกถังขยะด้านล่าง</b> ทั้ง 4 ประเภทเพื่อทิ้งให้ถูกประเภท</li>
+                    <li>ตอบถูกได้คะแนน <b>+10 × คอมโบ</b> (สูงสุด x10) พร้อมทิปรักษ์โลก</li>
+                    <li>ตอบผิดจะ<span id="howToPenaltyText">${penText}</span> และรีเซ็ตคอมโบกลับเป็น x1</li>
+                    <li>เกมมีคลังขยะมากถึง <b>100 รายการ</b> และใช้ระบบสุ่มไม่ซ้ำต่อเนื่องข้ามรอบ</li>
+                    <li>กดปุ่ม <b>⚙️ ตั้งค่า</b> เพื่อปรับเวลาเล่นต่อรอบและจำนวนวันเก็บสถิติได้</li>
+                `;
+            }
+
+            // Refresh dynamic data views
+            if (currentItem) {
+                itemName.textContent = getItemName(currentItem);
+            } else {
+                setEcoTip(isEn ? '💡 Tap or drag the item to the right bin below!' : '💡 เลือกถังขยะด้านล่างเพื่อทิ้งให้ถูกประเภท!', 'neutral');
+            }
+            if (!isGameActive) {
+                setEcoTip(isEn ? '💡 Tap or drag the item to the right bin below!' : '💡 เลือกถังขยะด้านล่างเพื่อทิ้งให้ถูกประเภท!', 'neutral');
+            }
+            if (!document.getElementById('settingsModal').classList.contains('hidden')) {
+                onCustomDurationInput();
+                onCustomRetentionInput();
+            }
+            applySettingsToUI();
+            updateStartTopScore();
+            renderLeaderboardInto('leaderboardList');
+            renderLeaderboardInto('modalLeaderboardList');
+            renderMissedItems();
+        }
 
         /* ---------------- 2. SOUND ENGINE (Web Audio API) ---------------- */
         let audioCtx = null;
@@ -1450,7 +1785,8 @@
         function toggleSound() {
             soundEnabled = !soundEnabled;
             document.getElementById('soundIcon').textContent = soundEnabled ? '🔊' : '🔇';
-            document.getElementById('soundLabel').textContent = soundEnabled ? 'ปิด/เปิดเสียง' : 'เสียงปิดอยู่';
+            const isEn = currentLang === 'en';
+            document.getElementById('soundLabel').textContent = soundEnabled ? (isEn ? 'Sound On/Off' : 'ปิด/เปิดเสียง') : (isEn ? 'Sound Off' : 'เสียงปิดอยู่');
             if (soundEnabled) {
                 initAudio();
                 playTone(660, 'sine', 0.08, 0.12);
@@ -1623,21 +1959,25 @@
         }
 
         function getRetentionLabel(days) {
+            if (currentLang === 'en') {
+                return days > 0 ? `Keep ${days}d` : 'Forever';
+            }
             return days > 0 ? `เก็บ ${days} วัน` : 'เก็บถาวร';
         }
 
         function applySettingsToUI() {
+            const isEn = currentLang === 'en';
             const startDurationLabel = document.getElementById('startDurationLabel');
             if (startDurationLabel) startDurationLabel.textContent = gameSettings.duration;
 
             const footerLbLabel = document.getElementById('footerLeaderboardLabel');
-            if (footerLbLabel) footerLbLabel.textContent = `จัดอันดับ TOP ${gameSettings.maxLeaderboard}`;
+            if (footerLbLabel) footerLbLabel.textContent = isEn ? `TOP ${gameSettings.maxLeaderboard}` : `จัดอันดับ TOP ${gameSettings.maxLeaderboard}`;
 
             const modalLbTitle = document.getElementById('modalLeaderboardTitle');
-            if (modalLbTitle) modalLbTitle.textContent = `🏆 จัดอันดับ TOP ${gameSettings.maxLeaderboard}`;
+            if (modalLbTitle) modalLbTitle.textContent = isEn ? `🏆 Leaderboard TOP ${gameSettings.maxLeaderboard}` : `🏆 จัดอันดับ TOP ${gameSettings.maxLeaderboard}`;
 
             const endLbTitle = document.getElementById('endLeaderboardTitle');
-            if (endLbTitle) endLbTitle.textContent = `🏅 ${gameSettings.maxLeaderboard} อันดับสูงสุด (TOP ${gameSettings.maxLeaderboard})`;
+            if (endLbTitle) endLbTitle.textContent = isEn ? `🏅 Top ${gameSettings.maxLeaderboard} Scores` : `🏅 ${gameSettings.maxLeaderboard} อันดับสูงสุด (TOP ${gameSettings.maxLeaderboard})`;
 
             const retentionBadge = document.getElementById('endRetentionBadge');
             if (retentionBadge) retentionBadge.textContent = getRetentionLabel(gameSettings.retentionDays);
@@ -1645,15 +1985,17 @@
             const modalRetentionNote = document.getElementById('modalRetentionNote');
             if (modalRetentionNote) {
                 modalRetentionNote.textContent = gameSettings.retentionDays > 0
-                    ? `เก็บสถิติย้อนหลัง: ${gameSettings.retentionDays} วัน (ลบรายการหมดอายุอัตโนมัติ)`
-                    : 'เก็บสถิติ: ถาวร (ไม่หมดอายุ)';
+                    ? (isEn
+                        ? `Retention: ${gameSettings.retentionDays} days (expired scores auto-removed)`
+                        : `เก็บสถิติย้อนหลัง: ${gameSettings.retentionDays} วัน (ลบรายการหมดอายุอัตโนมัติ)`)
+                    : (isEn ? 'Retention: Forever (never expires)' : 'เก็บสถิติ: ถาวร (ไม่หมดอายุ)');
             }
 
             const howToPenaltyText = document.getElementById('howToPenaltyText');
             if (howToPenaltyText) {
                 howToPenaltyText.innerHTML = gameSettings.wrongPenalty > 0
-                    ? `โดนหักเวลา <b>-${gameSettings.wrongPenalty} วินาที</b>`
-                    : '<b>ไม่โดนหักเวลา</b>';
+                    ? (isEn ? `deduct <b>-${gameSettings.wrongPenalty}s</b>` : `โดนหักเวลา <b>-${gameSettings.wrongPenalty} วินาที</b>`)
+                    : (isEn ? '<b>no time penalty</b>' : '<b>ไม่โดนหักเวลา</b>');
             }
 
             if (!isGameActive) {
@@ -1676,7 +2018,7 @@
             scoreSaved = false;
 
             itemDeck = buildFreshDeck();
-            setEcoTip('💡 เลือกถังขยะด้านล่างเพื่อทิ้งให้ถูกประเภท!', 'neutral');
+            setEcoTip(currentLang === 'en' ? '💡 Tap or drag the item to the right bin below!' : '💡 เลือกถังขยะด้านล่างเพื่อทิ้งให้ถูกประเภท!', 'neutral');
 
             updateHUD();
             startScreen.classList.add('hidden');
@@ -1744,7 +2086,7 @@
             } else {
                 itemEmoji.textContent = currentItem.emoji;
             }
-            itemName.textContent = currentItem.name;
+            itemName.textContent = getItemName(currentItem);
 
             itemCard.style.transform = '';
             itemCard.classList.remove('animate-pop-in', 'animate-shake', 'border-emerald-400', 'border-red-400');
@@ -1768,7 +2110,7 @@
                 correctCount++;
                 playCorrectSound(combo);
                 showFloatingText(`+${earned}`, 'text-emerald-600');
-                setEcoTip(`✨ ถูกต้อง! ${currentItem.tip}`, 'success');
+                setEcoTip(currentLang === 'en' ? `✨ Correct! ${getItemTip(currentItem)}` : `✨ ถูกต้อง! ${getItemTip(currentItem)}`, 'success');
 
                 const targetBinBtn = document.querySelector(`.bin-btn[data-bin="${selectedBin}"]`);
                 if (targetBinBtn) {
@@ -1792,8 +2134,10 @@
                 timeLeft = Math.max(0, timeLeft - penalty);
                 combo = 1;
                 playWrongSound();
-                showFloatingText(penalty > 0 ? `-${penalty} วิ!` : 'พลาด!', 'text-red-600');
-                setEcoTip(`❌ "${currentItem.name}" ต้องทิ้ง${BIN_LABELS[currentItem.type]}`, 'error');
+                showFloatingText(penalty > 0 ? (currentLang === 'en' ? `-${penalty}s!` : `-${penalty} วิ!`) : (currentLang === 'en' ? 'Oops!' : 'พลาด!'), 'text-red-600');
+                setEcoTip(currentLang === 'en'
+                    ? `❌ "${getItemName(currentItem)}" belongs in ${getBinLabel(currentItem.type)}`
+                    : `❌ "${getItemName(currentItem)}" ต้องทิ้ง${getBinLabel(currentItem.type)}`, 'error');
 
                 if (!missedItems.some(m => m.id === currentItem.id)) {
                     missedItems.push(currentItem);
@@ -1921,11 +2265,12 @@
             if (typeof ts !== 'number') return '';
             const diffMs = Date.now() - ts;
             const diffDays = Math.floor(diffMs / (24 * 60 * 60 * 1000));
-            if (diffDays <= 0) return 'วันนี้';
-            if (diffDays === 1) return 'เมื่อวาน';
-            if (diffDays < 30) return `${diffDays} วันที่แล้ว`;
+            const isEn = currentLang === 'en';
+            if (diffDays <= 0) return isEn ? 'Today' : 'วันนี้';
+            if (diffDays === 1) return isEn ? 'Yesterday' : 'เมื่อวาน';
+            if (diffDays < 30) return isEn ? `${diffDays}d ago` : `${diffDays} วันที่แล้ว`;
             try {
-                return new Date(ts).toLocaleDateString('th-TH', { day: 'numeric', month: 'short' });
+                return new Date(ts).toLocaleDateString(isEn ? 'en-US' : 'th-TH', { day: 'numeric', month: 'short' });
             } catch (e) {
                 return '';
             }
@@ -1935,9 +2280,32 @@
             const list = getLeaderboard();
             const el = document.getElementById('topScorePreview');
             if (list.length > 0) {
-                el.textContent = `${list[0].name} (${list[0].score.toLocaleString()} คะแนน)`;
+                const pts = currentLang === 'en' ? 'pts' : 'คะแนน';
+                el.textContent = `${list[0].name} (${list[0].score.toLocaleString()} ${pts})`;
             } else {
-                el.textContent = 'ยังไม่มีผู้เล่น — มาเป็นคนแรกเลย!';
+                el.textContent = currentLang === 'en' ? 'No scores yet — be the first!' : 'ยังไม่มีผู้เล่น — มาเป็นคนแรกเลย!';
+            }
+        }
+
+        function renderMissedItems() {
+            const missedSection = document.getElementById('missedSection');
+            const missedList = document.getElementById('missedItemsList');
+            const missedCount = document.getElementById('missedCount');
+            if (!missedSection || !missedList) return;
+            if (missedItems.length > 0) {
+                missedSection.classList.remove('hidden');
+                if (missedCount) missedCount.textContent = missedItems.length;
+                missedList.innerHTML = missedItems.map(item => `
+                    <div class="bg-white px-3 py-2 rounded-xl border border-red-100">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-bold text-slate-800 inline-flex items-center gap-1.5">${item.svg ? item.svg.replace('<svg ', '<svg class="w-5 h-5 shrink-0" ') : item.emoji}<span>${escapeHtml(getItemName(item))}</span></span>
+                            <span class="text-[11px] font-bold text-red-600 shrink-0">${getBinLabel(item.type)}</span>
+                        </div>
+                        <div class="text-[11px] text-slate-500 mt-0.5">${escapeHtml(getItemTip(item))}</div>
+                    </div>
+                `).join('');
+            } else {
+                missedSection.classList.add('hidden');
             }
         }
 
@@ -1946,18 +2314,19 @@
             clearInterval(timerInterval);
             playEndSound();
 
+            const isEn = currentLang === 'en';
             const accuracy = totalAttempts > 0 ? Math.round((correctCount / totalAttempts) * 100) : 0;
             let rankEmoji = '🌱';
-            let rankTitle = 'Eco Rookie (มือใหม่รักษ์โลก)';
+            let rankTitle = isEn ? 'Eco Rookie' : 'Eco Rookie (มือใหม่รักษ์โลก)';
             if (score >= 1200) {
                 rankEmoji = '🏆';
-                rankTitle = 'ฮีโร่ Zero Waste';
+                rankTitle = isEn ? 'Zero Waste Hero' : 'ฮีโร่ Zero Waste';
             } else if (score >= 600) {
                 rankEmoji = '🌟';
-                rankTitle = 'นักแยกขยะมือโปร';
+                rankTitle = isEn ? 'Pro Waste Sorter' : 'นักแยกขยะมือโปร';
             } else if (score >= 250) {
                 rankEmoji = '♻️';
-                rankTitle = 'ผู้พิทักษ์สิ่งแวดล้อม';
+                rankTitle = isEn ? 'Eco Guardian' : 'ผู้พิทักษ์สิ่งแวดล้อม';
             }
 
             document.getElementById('rankEmoji').textContent = rankEmoji;
@@ -1966,31 +2335,14 @@
             document.getElementById('finalAccuracy').textContent = `${accuracy}%`;
             document.getElementById('finalMaxCombo').textContent = `x${maxCombo}`;
 
-            const missedSection = document.getElementById('missedSection');
-            const missedList = document.getElementById('missedItemsList');
-            const missedCount = document.getElementById('missedCount');
-            if (missedItems.length > 0) {
-                missedSection.classList.remove('hidden');
-                missedCount.textContent = missedItems.length;
-                missedList.innerHTML = missedItems.map(item => `
-                    <div class="bg-white px-3 py-2 rounded-xl border border-red-100">
-                        <div class="flex items-center justify-between gap-2">
-                            <span class="font-bold text-slate-800 inline-flex items-center gap-1.5">${item.svg ? item.svg.replace('<svg ', '<svg class="w-5 h-5 shrink-0" ') : item.emoji}<span>${escapeHtml(item.name)}</span></span>
-                            <span class="text-[11px] font-bold text-red-600 shrink-0">${BIN_LABELS[item.type]}</span>
-                        </div>
-                        <div class="text-[11px] text-slate-500 mt-0.5">${escapeHtml(item.tip)}</div>
-                    </div>
-                `).join('');
-            } else {
-                missedSection.classList.add('hidden');
-            }
+            renderMissedItems();
 
             const input = document.getElementById('playerNameInput');
             const saveBtn = document.getElementById('saveScoreBtn');
             input.value = '';
             input.disabled = false;
             saveBtn.disabled = false;
-            saveBtn.textContent = 'บันทึกชื่อ';
+            saveBtn.textContent = isEn ? 'Save Name' : 'บันทึกชื่อ';
             saveBtn.classList.remove('opacity-50');
 
             renderLeaderboardInto('leaderboardList');
@@ -2001,7 +2353,8 @@
             if (scoreSaved) return;
             const input = document.getElementById('playerNameInput');
             const saveBtn = document.getElementById('saveScoreBtn');
-            const name = input.value.trim() || 'ผู้เยี่ยมชม IPSR';
+            const isEn = currentLang === 'en';
+            const name = input.value.trim() || (isEn ? 'IPSR Guest' : 'ผู้เยี่ยมชม IPSR');
 
             const list = getLeaderboard();
             list.push({ name, score, date: Date.now(), duration: gameSettings.duration });
@@ -2011,7 +2364,7 @@
             scoreSaved = true;
             input.disabled = true;
             saveBtn.disabled = true;
-            saveBtn.textContent = 'บันทึกแล้ว ✓';
+            saveBtn.textContent = isEn ? 'Saved ✓' : 'บันทึกแล้ว ✓';
             saveBtn.classList.add('opacity-50');
 
             renderLeaderboardInto('leaderboardList');
@@ -2020,15 +2373,17 @@
 
         function renderLeaderboardInto(targetId) {
             const container = document.getElementById(targetId);
+            if (!container) return;
             const list = getLeaderboard();
+            const isEn = currentLang === 'en';
             if (list.length === 0) {
-                container.innerHTML = '<div class="text-center text-xs sm:text-sm text-slate-400 py-3">ยังไม่มีสถิติที่บันทึกไว้</div>';
+                container.innerHTML = `<div class="text-center text-xs sm:text-sm text-slate-400 py-3">${isEn ? 'No saved scores yet' : 'ยังไม่มีสถิติที่บันทึกไว้'}</div>`;
                 return;
             }
             const medals = ['🥇', '🥈', '🥉', '4️⃣', '5️⃣', '6️⃣', '7️⃣', '8️⃣', '9️⃣', '🔟'];
             container.innerHTML = list.map((entry, idx) => {
                 const dateLabel = formatEntryDate(entry.date);
-                const durLabel = entry.duration ? `${entry.duration}วิ` : '';
+                const durLabel = entry.duration ? (isEn ? `${entry.duration}s` : `${entry.duration}วิ`) : '';
                 const metaText = [durLabel, dateLabel].filter(Boolean).join(' • ');
                 return `
                 <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-slate-50 border border-slate-100 text-sm gap-2">
@@ -2039,7 +2394,7 @@
                             ${metaText ? `<div class="text-[10px] font-medium text-slate-400">${metaText}</div>` : ''}
                         </div>
                     </div>
-                    <div class="font-extrabold text-emerald-600 tabular-nums shrink-0">${entry.score.toLocaleString()} แต้ม</div>
+                    <div class="font-extrabold text-emerald-600 tabular-nums shrink-0">${entry.score.toLocaleString()} ${isEn ? 'pts' : 'แต้ม'}</div>
                 </div>
             `;
             }).join('');
@@ -2088,7 +2443,7 @@
 
         function selectDurationPreset(val) {
             document.getElementById('settingDurationInput').value = val;
-            document.getElementById('settingDurationPreview').textContent = `${val} วิ`;
+            document.getElementById('settingDurationPreview').textContent = currentLang === 'en' ? `${val}s` : `${val} วิ`;
             highlightPresetButtons('.duration-preset-btn', 'data-duration-preset', val);
         }
 
@@ -2096,7 +2451,7 @@
             const val = parseInt(document.getElementById('settingDurationInput').value, 10);
             const preview = document.getElementById('settingDurationPreview');
             if (Number.isFinite(val) && val > 0) {
-                preview.textContent = `${val} วิ`;
+                preview.textContent = currentLang === 'en' ? `${val}s` : `${val} วิ`;
                 highlightPresetButtons('.duration-preset-btn', 'data-duration-preset', val);
             } else {
                 preview.textContent = '-';
@@ -2153,9 +2508,10 @@
             renderLeaderboardInto('modalLeaderboardList');
 
             closeSettingsModal();
+            const isEn = currentLang === 'en';
             showToast(isGameActive
-                ? '✓ บันทึกแล้ว (เวลาใหม่จะมีผลในรอบถัดไป)'
-                : `✓ บันทึกการตั้งค่าแล้ว (${gameSettings.duration} วิ • ${getRetentionLabel(gameSettings.retentionDays)})`);
+                ? (isEn ? '✓ Saved (new duration applies next round)' : '✓ บันทึกแล้ว (เวลาใหม่จะมีผลในรอบถัดไป)')
+                : (isEn ? `✓ Settings saved (${gameSettings.duration}s • ${getRetentionLabel(gameSettings.retentionDays)})` : `✓ บันทึกการตั้งค่าแล้ว (${gameSettings.duration} วิ • ${getRetentionLabel(gameSettings.retentionDays)})`));
         }
 
         function resetSettingsToDefault() {
@@ -2163,16 +2519,19 @@
             selectRetentionPreset(DEFAULT_SETTINGS.retentionDays);
             document.getElementById('settingPenaltySelect').value = String(DEFAULT_SETTINGS.wrongPenalty);
             document.getElementById('settingMaxRankSelect').value = String(DEFAULT_SETTINGS.maxLeaderboard);
-            showToast('↺ คืนค่าเริ่มต้นแล้ว — กดบันทึกเพื่อยืนยัน');
+            showToast(currentLang === 'en' ? '↺ Defaults restored — press Save to apply' : '↺ คืนค่าเริ่มต้นแล้ว — กดบันทึกเพื่อยืนยัน');
         }
 
         function clearAllLeaderboard() {
-            if (!confirm('ต้องการล้างสถิติอันดับคะแนนทั้งหมดในเครื่องนี้ใช่หรือไม่?')) return;
+            const msg = currentLang === 'en'
+                ? 'Clear all saved leaderboard scores on this device?'
+                : 'ต้องการล้างสถิติอันดับคะแนนทั้งหมดในเครื่องนี้ใช่หรือไม่?';
+            if (!confirm(msg)) return;
             saveLeaderboard([]);
             updateStartTopScore();
             renderLeaderboardInto('leaderboardList');
             renderLeaderboardInto('modalLeaderboardList');
-            showToast('🗑️ ล้างสถิติทั้งหมดเรียบร้อยแล้ว');
+            showToast(currentLang === 'en' ? '🗑️ All scores cleared' : '🗑️ ล้างสถิติทั้งหมดเรียบร้อยแล้ว');
         }
 
         function escapeHtml(str) {
@@ -2184,7 +2543,7 @@
         window.onload = function () {
             loadSettings();
             loadSeenIds();
-            updateStartTopScore();
+            loadLanguage();
         };
     </script>
 </body>
