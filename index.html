@@ -664,7 +664,7 @@
             </button>
         </div>
         <div class="text-[10px] sm:text-xs font-semibold text-emerald-100 tracking-wide">
-            IPSR ZERO WASTE CHALLENGE • v1.0.1
+            IPSR ZERO WASTE CHALLENGE • v1.0.2
         </div>
     </footer>
 
@@ -927,7 +927,7 @@
                         ↺ คืนค่าเริ่มต้น
                     </button>
                 </div>
-                <div class="text-[11px] font-semibold text-slate-400">v1.0.1</div>
+                <div class="text-[11px] font-semibold text-slate-400">v1.0.2</div>
             </div>
 
             <!-- Save / Close -->
@@ -1001,15 +1001,78 @@
             { id: 'o25', name: 'ถั่วงอกเน่า', emoji: '🌱', type: 'organic', tip: 'ผักที่เน่าเสียแล้วสามารถนำไปย่อยสลายเป็นปุ๋ยบำรุงดินได้' },
 
             // === 2. ขยะรีไซเคิล (recycle) - 25 items ===
-            { id: 'r01', name: 'ขวดน้ำดื่มพลาสติก PET', emoji: '🧴', type: 'recycle', tip: 'ล้างขวดก่อนทิ้ง ช่วยลดขยะพลาสติกและนำไปทำเส้นใยผ้าได้!' },
+            {
+                id: 'r01',
+                name: 'ขวดน้ำดื่มพลาสติก PET',
+                emoji: '🧴',
+                svg: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="ขวดน้ำดื่มพลาสติก PET">
+                    <ellipse cx="60" cy="108" rx="28" ry="6" fill="rgba(15,23,42,0.12)" />
+                    <rect x="47" y="12" width="26" height="12" rx="4" fill="#0284C7" stroke="#0C4A6E" stroke-width="3" />
+                    <line x1="53" y1="14" x2="53" y2="22" stroke="#38BDF8" stroke-width="2" />
+                    <line x1="60" y1="14" x2="60" y2="22" stroke="#38BDF8" stroke-width="2" />
+                    <line x1="67" y1="14" x2="67" y2="22" stroke="#38BDF8" stroke-width="2" />
+                    <path d="M49 24 L71 24 L73 34 C81 38 84 44 84 52 L84 96 C84 102 79 106 73 106 L47 106 C41 106 36 102 36 96 L36 52 C36 44 39 38 47 34 Z"
+                          fill="#E0F2FE" stroke="#0369A1" stroke-width="3" stroke-linejoin="round" />
+                    <rect x="37.5" y="60" width="45" height="22" fill="#38BDF8" />
+                    <path d="M42 71 Q60 66 78 71" fill="none" stroke="#FFFFFF" stroke-width="2.5" opacity="0.85" />
+                    <line x1="42" y1="50" x2="78" y2="50" stroke="#7DD3FC" stroke-width="2" opacity="0.7" />
+                    <line x1="42" y1="92" x2="78" y2="92" stroke="#7DD3FC" stroke-width="2" opacity="0.7" />
+                    <path d="M44 43 L44 96" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.65" />
+                </svg>`,
+                type: 'recycle',
+                tip: 'ล้างขวดก่อนทิ้ง ช่วยลดขยะพลาสติกและนำไปทำเส้นใยผ้าได้!'
+            },
             { id: 'r02', name: 'กระป๋องน้ำอัดลม', emoji: '🥫', type: 'recycle', tip: 'รีไซเคิลอะลูมิเนียมช่วยประหยัดพลังงานได้มากถึง 95%' },
             { id: 'r03', name: 'กล่องกระดาษลัง', emoji: '📦', type: 'recycle', tip: 'แกะเทปกาวและพับให้แบนก่อนทิ้งเพื่อประหยัดพื้นที่จัดเก็บ' },
             { id: 'r04', name: 'ขวดแก้วใส', emoji: '🍾', type: 'recycle', tip: 'แก้วสามารถหลอมรีไซเคิลได้ไม่จำกัดครั้งโดยไม่เสียคุณภาพ' },
             { id: 'r05', name: 'กระดาษ A4 ใช้แล้ว', emoji: '📄', type: 'recycle', tip: 'ใช้ครบทั้ง 2 หน้าแล้วส่งรีไซเคิลช่วยลดการตัดต้นไม้ได้มาก' },
-            { id: 'r06', name: 'กระป๋องอลูมิเนียม', emoji: '🥤', type: 'recycle', tip: 'ล้างคราบเครื่องดื่มและบีบแบนเพื่อนำไปหลอมใหม่ได้ง่าย' },
+            {
+                id: 'r06',
+                name: 'กระป๋องอลูมิเนียม',
+                emoji: '🥤',
+                svg: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="กระป๋องอลูมิเนียม">
+                    <ellipse cx="60" cy="108" rx="30" ry="6" fill="rgba(15,23,42,0.14)" />
+                    <rect x="34" y="22" width="52" height="80" rx="8" fill="#CBD5E1" stroke="#334155" stroke-width="3" />
+                    <ellipse cx="60" cy="24" rx="26" ry="8" fill="#E2E8F0" stroke="#334155" stroke-width="3" />
+                    <ellipse cx="60" cy="23" rx="18" ry="4.5" fill="#94A3B8" />
+                    <path d="M55 21 L65 21 C68 21 69 25 65 25 L55 25 Z" fill="#F8FAFC" stroke="#475569" stroke-width="1.5" />
+                    <rect x="35.5" y="42" width="49" height="36" fill="#0EA5E9" />
+                    <path d="M35.5 58 Q60 44 84.5 58 L84.5 66 Q60 52 35.5 66 Z" fill="#FFFFFF" opacity="0.85" />
+                    <path d="M43 32 L43 96" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.55" />
+                    <ellipse cx="60" cy="100" rx="24" ry="5" fill="#94A3B8" opacity="0.6" />
+                </svg>`,
+                type: 'recycle',
+                tip: 'ล้างคราบเครื่องดื่มและบีบแบนเพื่อนำไปหลอมใหม่ได้ง่าย'
+            },
             { id: 'r07', name: 'นมกล่อง UHT (ล้างแล้ว)', emoji: '🥛', type: 'recycle', tip: 'แกะ ล้าง ตากแห้ง พับแบน เพื่อนำไปทำหลังคาเขียวได้' },
             { id: 'r08', name: 'ขวดพลาสติกขุ่น HDPE', emoji: '🧴', type: 'recycle', tip: 'ขวด HDPE เช่น ขวดนมหรือแกลลอน ล้างสะอาดแล้วรีไซเคิลได้' },
-            { id: 'r09', name: 'ฝาขวดพลาสติก (HDPE/PP)', emoji: '🔵', type: 'recycle', tip: 'รวบรวมฝาขวดสะอาดเพื่อนำไปหลอมทำของใช้หรือพวงกุญแจได้' },
+            {
+                id: 'r09',
+                name: 'ฝาขวดพลาสติก (HDPE/PP)',
+                emoji: '🔵',
+                svg: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="ฝาขวดพลาสติก">
+                    <ellipse cx="60" cy="96" rx="40" ry="9" fill="rgba(15,23,42,0.14)" />
+                    <!-- Lower skirt of bottle cap -->
+                    <path d="M22 50 L98 50 L98 76 C98 87 81 95 60 95 C39 95 22 87 22 76 Z"
+                          fill="#1D4ED8" stroke="#1E3A8A" stroke-width="3.2" stroke-linejoin="round" />
+                    <!-- Vertical ridges -->
+                    <g stroke="#60A5FA" stroke-width="2.5" stroke-linecap="round" opacity="0.7">
+                        <line x1="30" y1="58" x2="30" y2="82" />
+                        <line x1="40" y1="62" x2="40" y2="87" />
+                        <line x1="50" y1="64" x2="50" y2="90" />
+                        <line x1="60" y1="65" x2="60" y2="91" />
+                        <line x1="70" y1="64" x2="70" y2="90" />
+                        <line x1="80" y1="62" x2="80" y2="87" />
+                        <line x1="90" y1="58" x2="90" y2="82" />
+                    </g>
+                    <!-- Top face of cap -->
+                    <ellipse cx="60" cy="50" rx="38" ry="17" fill="#3B82F6" stroke="#1E3A8A" stroke-width="3.2" />
+                    <ellipse cx="60" cy="49" rx="28" ry="11" fill="#2563EB" opacity="0.55" />
+                    <path d="M36 42 C46 36 74 36 84 42" fill="none" stroke="#BFDBFE" stroke-width="3" stroke-linecap="round" opacity="0.85" />
+                </svg>`,
+                type: 'recycle',
+                tip: 'รวบรวมฝาขวดสะอาดเพื่อนำไปหลอมทำของใช้หรือพวงกุญแจได้'
+            },
             { id: 'r10', name: 'กระป๋องเบียร์', emoji: '🍺', type: 'recycle', tip: 'เทน้ำออกให้หมดและบีบแบนก่อนส่งลงถังขยะรีไซเคิล' },
             { id: 'r11', name: 'ขวดแชมพู', emoji: '🧴', type: 'recycle', tip: 'ล้างคราบสบู่ด้านในให้หมดแล้วส่งรีไซเคิลได้เลย' },
             { id: 'r12', name: 'เศษโลหะ', emoji: '🔩', type: 'recycle', tip: 'โลหะทุกชนิดมีมูลค่าสูงและนำไปหลอมใช้ใหม่ในอุตสาหกรรมได้' },
@@ -1024,7 +1087,27 @@
             { id: 'r21', name: 'แก้วกาแฟพลาสติกใส (ล้างแล้ว)', emoji: '🥤', type: 'recycle', tip: 'ล้างคราบหวานออกและแยกหลอดทิ้งก็ส่งรีไซเคิลได้' },
             { id: 'r22', name: 'หลอดกาแฟพลาสติก (ล้างแล้ว)', emoji: '🧋', type: 'recycle', tip: 'รวบรวมหลอดสะอาดเพื่อส่งแปรรูปเป็นหมอนหลอดหรือเม็ดพลาสติก' },
             { id: 'r23', name: 'ขวดน้ำหอมแก้ว', emoji: '🫙', type: 'recycle', tip: 'แยกหัวฉีดสเปรย์ออก ตัวขวดแก้วสามารถนำไปรีไซเคิลได้' },
-            { id: 'r24', name: 'กระป๋องสเปรย์เปล่า (ไม่มีแก๊ส)', emoji: '🥫', type: 'recycle', tip: 'ต้องแน่ใจว่าไม่มีแรงดันแก๊สและสารเคมีตกค้างจึงจะรีไซเคิลได้' },
+            {
+                id: 'r24',
+                name: 'กระป๋องสเปรย์เปล่า (ไม่มีแก๊ส)',
+                emoji: '🥫',
+                svg: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="กระป๋องสเปรย์เปล่า">
+                    <ellipse cx="60" cy="108" rx="28" ry="6" fill="rgba(15,23,42,0.12)" />
+                    <!-- Nozzle -->
+                    <rect x="52" y="13" width="16" height="12" rx="3" fill="#F8FAFC" stroke="#475569" stroke-width="2.5" />
+                    <circle cx="64" cy="19" r="2.2" fill="#0F172A" />
+                    <!-- Dome top -->
+                    <path d="M37 38 C37 26 47 24 60 24 C73 24 83 26 83 38 Z" fill="#CBD5E1" stroke="#334155" stroke-width="3" />
+                    <!-- Can body -->
+                    <rect x="35" y="38" width="50" height="66" rx="5" fill="#E2E8F0" stroke="#334155" stroke-width="3" />
+                    <!-- Clean recycle band -->
+                    <rect x="36.5" y="54" width="47" height="30" fill="#BAE6FD" />
+                    <text x="60" y="74" text-anchor="middle" fill="#0369A1" font-size="11" font-weight="800" font-family="Prompt, sans-serif">EMPTY</text>
+                    <path d="M42 44 L42 98" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.65" />
+                </svg>`,
+                type: 'recycle',
+                tip: 'ต้องแน่ใจว่าไม่มีแรงดันแก๊สและสารเคมีตกค้างจึงจะรีไซเคิลได้'
+            },
             { id: 'r25', name: 'กล่องอาหารพลาสติกแข็ง PP (ล้างแล้ว)', emoji: '🍱', type: 'recycle', tip: 'ล้างคราบมันให้สะอาด พลาสติก PP นำกลับมารีไซเคิลได้คุณภาพดี' },
 
             // === 3. ขยะทั่วไป (general) - 25 items ===
@@ -1037,7 +1120,30 @@
             { id: 'g07', name: 'ช้อนส้อมพลาสติกใช้แล้ว (เปื้อน)', emoji: '🍴', type: 'general', tip: 'พลาสติกใช้ครั้งเดียวที่เปื้อนอาหารต้องทิ้งลงถังขยะทั่วไป' },
             { id: 'g08', name: 'หน้ากากอนามัย (ทั่วไป/ไม่ติดเชื้อ)', emoji: '😷', type: 'general', tip: 'พับม้วนและใส่ถุงมิดชิดก่อนทิ้งลงถังขยะทั่วไป' },
             { id: 'g09', name: 'ซองบะหมี่กึ่งสำเร็จรูป', emoji: '🍜', type: 'general', tip: 'เป็นบรรจุภัณฑ์พลาสติกผสมหลายชั้น ต้องทิ้งถังทั่วไป' },
-            { id: 'g10', name: 'หลอดยาสีฟันเปล่า', emoji: '🪥', type: 'general', tip: 'ทำจากวัสดุผสมหลายชั้น จึงไม่สามารถรีไซเคิลในระบบทั่วไปได้' },
+            {
+                id: 'g10',
+                name: 'หลอดยาสีฟันเปล่า',
+                emoji: '🪥',
+                svg: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="หลอดยาสีฟันเปล่า">
+                    <ellipse cx="60" cy="104" rx="34" ry="7" fill="rgba(15,23,42,0.12)" />
+                    <g transform="rotate(-24 60 60)">
+                        <!-- Tube crimped tail -->
+                        <rect x="14" y="42" width="12" height="36" rx="2" fill="#94A3B8" stroke="#334155" stroke-width="2.5" />
+                        <!-- Tube body -->
+                        <path d="M26 42 L84 48 L84 72 L26 78 Z" fill="#F8FAFC" stroke="#1E3A8A" stroke-width="3" stroke-linejoin="round" />
+                        <!-- Toothpaste stripe -->
+                        <path d="M32 51 L78 55 L78 65 L32 69 Z" fill="#0EA5E9" />
+                        <path d="M32 61 L78 61 L78 66 L32 69 Z" fill="#EF4444" opacity="0.85" />
+                        <!-- Squeezed crease lines -->
+                        <line x1="40" y1="44" x2="40" y2="76" stroke="#CBD5E1" stroke-width="2" />
+                        <line x1="56" y1="46" x2="56" y2="74" stroke="#CBD5E1" stroke-width="2" />
+                        <!-- Cap -->
+                        <rect x="84" y="51" width="18" height="18" rx="4" fill="#2563EB" stroke="#1E3A8A" stroke-width="3" />
+                    </g>
+                </svg>`,
+                type: 'general',
+                tip: 'ทำจากวัสดุผสมหลายชั้น จึงไม่สามารถรีไซเคิลในระบบทั่วไปได้'
+            },
             { id: 'g11', name: 'แปรงสีฟันเก่า', emoji: '🪥', type: 'general', tip: 'มีทั้งขนแปรงไนลอนและด้ามจับผสม แยกทิ้งในถังขยะทั่วไป' },
             { id: 'g12', name: 'ฟองน้ำล้างจานเก่า', emoji: '🧽', type: 'general', tip: 'เป็นพลาสติกสังเคราะห์ที่สะสมคราบไขมัน รีไซเคิลไม่ได้' },
             { id: 'g13', name: 'ถุงขนมปัง', emoji: '🍞', type: 'general', tip: 'หากมีคราบหรือสติ๊กเกอร์ติดแน่น มักทิ้งเป็นขยะทั่วไป' },
@@ -1048,8 +1154,58 @@
             { id: 'g18', name: 'ซองกาแฟสำเร็จรูป 3-in-1', emoji: '☕', type: 'general', tip: 'บรรจุภัณฑ์ผสมฟอยล์ขนาดเล็ก ต้องทิ้งในถังขยะทั่วไป' },
             { id: 'g19', name: 'เศษผ้าเก่าขาด', emoji: '🧵', type: 'general', tip: 'หากนำมาบริจาคหรือทำผ้าขี้ริ้วไม่ได้แล้ว ให้ทิ้งถังทั่วไป' },
             { id: 'g20', name: 'ถุงชาไนลอน', emoji: '🍵', type: 'general', tip: 'ถุงชาแบบตาข่ายไนลอนไม่ย่อยสลายตามธรรมชาติ ต้องทิ้งถังทั่วไป' },
-            { id: 'g21', name: 'สำลีก้านใช้แล้ว', emoji: '🦻', type: 'general', tip: 'ของใช้ส่วนตัวที่ปนเปื้อนแล้วต้องทิ้งลงถังขยะทั่วไป' },
-            { id: 'g22', name: 'หนังยางรัดแกง', emoji: '🟡', type: 'general', tip: 'ชิ้นเล็กและมักเปื้อนคราบอาหาร ไม่คุ้มค่าในการรีไซเคิล' },
+            {
+                id: 'g21',
+                name: 'สำลีก้านใช้แล้ว',
+                emoji: '〰️',
+                svg: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="สำลีก้านใช้แล้ว">
+                    <ellipse cx="60" cy="100" rx="36" ry="7" fill="rgba(15,23,42,0.12)" />
+                    <!-- Cotton swab 1 -->
+                    <g transform="rotate(-32 60 58)">
+                        <rect x="18" y="55" width="84" height="6" rx="3" fill="#E0F2FE" stroke="#64748B" stroke-width="2" />
+                        <ellipse cx="20" cy="58" rx="11" ry="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2.5" />
+                        <ellipse cx="100" cy="58" rx="11" ry="8" fill="#FEF3C7" stroke="#B45309" stroke-width="2.5" />
+                    </g>
+                    <!-- Cotton swab 2 -->
+                    <g transform="rotate(24 62 62)">
+                        <rect x="20" y="59" width="82" height="6" rx="3" fill="#F1F5F9" stroke="#64748B" stroke-width="2" />
+                        <ellipse cx="22" cy="62" rx="11" ry="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2.5" />
+                        <ellipse cx="100" cy="62" rx="11" ry="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2.5" />
+                    </g>
+                </svg>`,
+                type: 'general',
+                tip: 'ของใช้ส่วนตัวที่ปนเปื้อนแล้วต้องทิ้งลงถังขยะทั่วไป'
+            },
+            {
+                id: 'g22',
+                name: 'หนังยางรัดแกง',
+                emoji: '〰️',
+                svg: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="หนังยางรัดแกง">
+                    <ellipse cx="60" cy="100" rx="40" ry="7" fill="rgba(15,23,42,0.12)" />
+                    <!-- Green rubber band (back) -->
+                    <g transform="rotate(18 72 56)">
+                        <ellipse cx="72" cy="56" rx="28" ry="18" fill="none" stroke="#166534" stroke-width="11" />
+                        <ellipse cx="72" cy="56" rx="28" ry="18" fill="none" stroke="#22C55E" stroke-width="7.5" />
+                        <path d="M52 44 C60 39 78 38 89 44" fill="none" stroke="#86EFAC" stroke-width="2.2" stroke-linecap="round" opacity="0.85" />
+                    </g>
+                    <!-- Yellow rubber band (middle) -->
+                    <g transform="rotate(-22 46 64)">
+                        <ellipse cx="46" cy="64" rx="29" ry="19" fill="none" stroke="#92400E" stroke-width="11" />
+                        <ellipse cx="46" cy="64" rx="29" ry="19" fill="none" stroke="#FBBF24" stroke-width="7.5" />
+                        <path d="M26 52 C34 46 53 45 64 51" fill="none" stroke="#FEF08A" stroke-width="2.2" stroke-linecap="round" opacity="0.9" />
+                    </g>
+                    <!-- Classic red Thai rubber band (front) -->
+                    <g transform="rotate(-6 62 72)">
+                        <path d="M31 70 C30 52 54 45 72 48 C90 51 96 63 92 75 C88 88 66 93 48 89 C36 86 32 79 31 70 Z"
+                              fill="none" stroke="#991B1B" stroke-width="11.5" stroke-linejoin="round" />
+                        <path d="M31 70 C30 52 54 45 72 48 C90 51 96 63 92 75 C88 88 66 93 48 89 C36 86 32 79 31 70 Z"
+                              fill="none" stroke="#EF4444" stroke-width="8" stroke-linejoin="round" />
+                        <path d="M40 55 C52 48 70 48 81 53" fill="none" stroke="#FCA5A5" stroke-width="2.3" stroke-linecap="round" opacity="0.85" />
+                    </g>
+                </svg>`,
+                type: 'general',
+                tip: 'ชิ้นเล็กและมักเปื้อนคราบอาหาร ไม่คุ้มค่าในการรีไซเคิล'
+            },
             { id: 'g23', name: 'ก้นบุหรี่', emoji: '🚬', type: 'general', tip: 'ดับไฟให้สนิทก่อนทิ้งลงถังขยะทั่วไป ห้ามทิ้งลงท่อระบายน้ำ' },
             { id: 'g24', name: 'กล่องกระดาษพิซซ่าเปื้อนน้ำมัน', emoji: '🍕', type: 'general', tip: 'กระดาษที่ชุ่มน้ำมันไม่สามารถรีไซเคิลเป็นเยื่อกระดาษใหม่ได้' },
             { id: 'g25', name: 'แก้วกระดาษใส่น้ำอัดลม', emoji: '🥤', type: 'general', tip: 'เคลือบแวกซ์หรือพลาสติกกันรั่วซึม จึงต้องทิ้งถังทั่วไป' },
@@ -1058,27 +1214,217 @@
             { id: 'h01', name: 'ถ่านไฟฉาย', emoji: '🔋', type: 'hazardous', tip: 'มีสารโลหะหนักอย่างปรอทและตะกั่ว ต้องแยกทิ้งถังแดงเท่านั้น' },
             { id: 'h02', name: 'หลอดฟลูออเรสเซนต์', emoji: '💡', type: 'hazardous', tip: 'ภายในมีไอปรอทที่เป็นพิษ ห่อกระดาษให้ดีก่อนทิ้งถังอันตราย' },
             { id: 'h03', name: 'แบตเตอรี่มือถือบวม', emoji: '🪫', type: 'hazardous', tip: 'เสี่ยงลัดวงจรและลุกไหม้ได้ ต้องส่งจุดรับทิ้ง E-Waste เท่านั้น' },
-            { id: 'h04', name: 'กระป๋องสเปรย์ฆ่าแมลง', emoji: '🥫', type: 'hazardous', tip: 'บรรจุแรงดันและสารพิษ ห้ามเจาะหรือเผาเด็ดขาด' },
+            {
+                id: 'h04',
+                name: 'กระป๋องสเปรย์ฆ่าแมลง',
+                emoji: '🥫',
+                svg: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="กระป๋องสเปรย์ฆ่าแมลง">
+                    <ellipse cx="60" cy="108" rx="28" ry="6" fill="rgba(15,23,42,0.14)" />
+                    <!-- Spray puffs -->
+                    <circle cx="84" cy="16" r="2.5" fill="#FCA5A5" />
+                    <circle cx="92" cy="12" r="2" fill="#EF4444" />
+                    <circle cx="92" cy="21" r="2" fill="#FCA5A5" />
+                    <!-- Nozzle -->
+                    <rect x="52" y="13" width="16" height="12" rx="3" fill="#FEE2E2" stroke="#7F1D1D" stroke-width="2.5" />
+                    <circle cx="64" cy="19" r="2.2" fill="#7F1D1D" />
+                    <!-- Dome top -->
+                    <path d="M37 38 C37 26 47 24 60 24 C73 24 83 26 83 38 Z" fill="#94A3B8" stroke="#334155" stroke-width="3" />
+                    <!-- Can body -->
+                    <rect x="35" y="38" width="50" height="66" rx="5" fill="#DC2626" stroke="#7F1D1D" stroke-width="3" />
+                    <!-- Warning stripe + bug icon -->
+                    <rect x="36.5" y="54" width="47" height="32" fill="#FEF08A" />
+                    <circle cx="60" cy="70" r="8" fill="#1E293B" />
+                    <line x1="48" y1="65" x2="72" y2="65" stroke="#1E293B" stroke-width="2" />
+                    <line x1="47" y1="71" x2="73" y2="71" stroke="#1E293B" stroke-width="2" />
+                    <line x1="48" y1="77" x2="72" y2="77" stroke="#1E293B" stroke-width="2" />
+                    <line x1="49" y1="59" x2="71" y2="81" stroke="#DC2626" stroke-width="3.5" stroke-linecap="round" />
+                    <path d="M42 44 L42 98" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.4" />
+                </svg>`,
+                type: 'hazardous',
+                tip: 'บรรจุแรงดันและสารพิษ ห้ามเจาะหรือเผาเด็ดขาด'
+            },
             { id: 'h05', name: 'ขวดน้ำยาล้างห้องน้ำ', emoji: '🧪', type: 'hazardous', tip: 'มีสารเคมีฤทธิ์กัดกร่อนรุนแรง ต้องแยกทิ้งเป็นขยะอันตราย' },
             { id: 'h06', name: 'ยาหมดอายุ', emoji: '💊', type: 'hazardous', tip: 'ห้ามเททิ้งลงชักโครก ให้แยกส่งโรงพยาบาลหรือจุดรับยาหมดอายุ' },
             { id: 'h07', name: 'ปรอทวัดไข้แตก', emoji: '🌡️', type: 'hazardous', tip: 'ไอปรอทอันตรายต่อระบบประสาท เก็บใส่ภาชนะปิดสนิททิ้งถังแดง' },
             { id: 'h08', name: 'หลอดไฟ LED เสีย', emoji: '💡', type: 'hazardous', tip: 'มีแผงวงจรอิเล็กทรอนิกส์และโลหะหนัก จัดเป็นขยะ E-Waste' },
             { id: 'h09', name: 'สีสเปรย์/กระป๋องสี', emoji: '🎨', type: 'hazardous', tip: 'สารเคมีและตัวทำละลายในสีเป็นวัตถุไวไฟและเป็นพิษต่อสิ่งแวดล้อม' },
-            { id: 'h10', name: 'พาวเวอร์แบงค์เสื่อม', emoji: '🔋', type: 'hazardous', tip: 'มีแบตเตอรี่ลิเธียมความจุสูง เสี่ยงระเบิดหากถูกบีบอัด' },
+            {
+                id: 'h10',
+                name: 'พาวเวอร์แบงค์เสื่อม',
+                emoji: '🔋',
+                svg: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="พาวเวอร์แบงค์เสื่อม">
+                    <ellipse cx="60" cy="108" rx="34" ry="6" fill="rgba(15,23,42,0.14)" />
+                    <!-- Power bank body -->
+                    <rect x="28" y="24" width="64" height="80" rx="12" fill="#334155" stroke="#0F172A" stroke-width="3.2" />
+                    <rect x="34" y="30" width="52" height="68" rx="8" fill="#475569" />
+                    <!-- USB ports on top -->
+                    <rect x="44" y="18" width="14" height="8" rx="2" fill="#94A3B8" stroke="#0F172A" stroke-width="2" />
+                    <rect x="64" y="19" width="10" height="7" rx="2" fill="#94A3B8" stroke="#0F172A" stroke-width="2" />
+                    <!-- Lightning bolt symbol -->
+                    <path d="M64 42 L48 68 L59 68 L55 88 L73 61 L61 61 Z" fill="#FACC15" stroke="#854D0E" stroke-width="2" stroke-linejoin="round" />
+                    <!-- Battery LED dots -->
+                    <circle cx="48" cy="91" r="3" fill="#EF4444" />
+                    <circle cx="57" cy="91" r="3" fill="#64748B" />
+                    <circle cx="66" cy="91" r="3" fill="#64748B" />
+                    <circle cx="75" cy="91" r="3" fill="#64748B" />
+                </svg>`,
+                type: 'hazardous',
+                tip: 'มีแบตเตอรี่ลิเธียมความจุสูง เสี่ยงระเบิดหากถูกบีบอัด'
+            },
             { id: 'h11', name: 'สายชาร์จ/อะแดปเตอร์พัง', emoji: '🔌', type: 'hazardous', tip: 'เป็นขยะอิเล็กทรอนิกส์ (E-Waste) ควรส่งจุดรับทิ้งอย่างปลอดภัย' },
-            { id: 'h12', name: 'แผงวงจรไฟฟ้า', emoji: '🖥️', type: 'hazardous', tip: 'มีตะกั่วและสารเคมีอันตราย ต้องแยกทิ้งที่จุดรับ E-Waste' },
+            {
+                id: 'h12',
+                name: 'แผงวงจรไฟฟ้า',
+                emoji: '🖥️',
+                svg: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="แผงวงจรไฟฟ้า">
+                    <ellipse cx="60" cy="102" rx="42" ry="7" fill="rgba(15,23,42,0.14)" />
+                    <!-- PCB board -->
+                    <rect x="16" y="24" width="88" height="72" rx="8" fill="#15803D" stroke="#14532D" stroke-width="3.2" />
+                    <!-- Gold copper traces -->
+                    <g fill="none" stroke="#FDE047" stroke-width="2.5" stroke-linecap="round">
+                        <path d="M26 38 L46 38 L46 52" />
+                        <path d="M26 62 L40 62" />
+                        <path d="M26 82 L50 82 L50 72" />
+                        <path d="M74 52 L88 52 L88 38" />
+                        <path d="M74 68 L92 68" />
+                        <path d="M62 74 L62 86 L86 86" />
+                    </g>
+                    <!-- Solder pads -->
+                    <g fill="#FEF08A" stroke="#CA8A04" stroke-width="1.5">
+                        <circle cx="26" cy="38" r="3.5" />
+                        <circle cx="26" cy="62" r="3.5" />
+                        <circle cx="26" cy="82" r="3.5" />
+                        <circle cx="88" cy="38" r="3.5" />
+                        <circle cx="92" cy="68" r="3.5" />
+                        <circle cx="86" cy="86" r="3.5" />
+                    </g>
+                    <!-- Main IC Chip -->
+                    <rect x="44" y="48" width="32" height="24" rx="3" fill="#1E293B" stroke="#0F172A" stroke-width="2" />
+                    <circle cx="50" cy="54" r="2" fill="#94A3B8" />
+                    <!-- Capacitor -->
+                    <rect x="82" y="48" width="12" height="12" rx="2" fill="#3B82F6" stroke="#1E3A8A" stroke-width="1.8" />
+                    <rect x="30" y="44" width="8" height="12" rx="1.5" fill="#EF4444" stroke="#7F1D1D" stroke-width="1.5" />
+                </svg>`,
+                type: 'hazardous',
+                tip: 'มีตะกั่วและสารเคมีอันตราย ต้องแยกทิ้งที่จุดรับ E-Waste'
+            },
             { id: 'h13', name: 'น้ำมันเครื่องเก่า', emoji: '🛢️', type: 'hazardous', tip: 'ห้ามเทลงท่อระบายน้ำหรือดินเด็ดขาด เพราะปนเปื้อนแหล่งน้ำรุนแรง' },
-            { id: 'h14', name: 'กาวตราช้าง/กาวเคมี', emoji: '🧴', type: 'hazardous', tip: 'เป็นสารเคมีระเหยและมีพิษ ปิดฝาให้สนิทก่อนทิ้งถังอันตราย' },
-            { id: 'h15', name: 'ขวดน้ำยาฟอกขาว', emoji: '🧴', type: 'hazardous', tip: 'สารคลอรีนเข้มข้นกัดกร่อนและเป็นพิษ ต้องแยกทิ้งถังสีแดง' },
-            { id: 'h16', name: 'ถ่านกระดุม (นาฬิกา)', emoji: '🪙', type: 'hazardous', tip: 'มีสารปรอทเข้มข้นและอันตรายมากหากเด็กหรือสัตว์กลืนเข้าไป' },
-            { id: 'h17', name: 'แบตเตอรี่รถยนต์', emoji: '🚗', type: 'hazardous', tip: 'มีกรดซัลฟิวริกและตะกั่วจำนวนมาก ต้องส่งร้านรับซื้อคืนเฉพาะทาง' },
+            {
+                id: 'h14',
+                name: 'กาวตราช้าง/กาวเคมี',
+                emoji: '🧴',
+                svg: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="กาวตราช้าง/กาวเคมี">
+                    <ellipse cx="60" cy="105" rx="34" ry="7" fill="rgba(15,23,42,0.12)" />
+                    <g transform="rotate(-18 60 60)">
+                        <!-- Crimp bottom -->
+                        <rect x="20" y="44" width="10" height="32" rx="2" fill="#CBD5E1" stroke="#334155" stroke-width="2.5" />
+                        <!-- Glue tube -->
+                        <path d="M30 44 L80 48 L80 72 L30 76 Z" fill="#FACC15" stroke="#854D0E" stroke-width="3" stroke-linejoin="round" />
+                        <rect x="40" y="51" width="32" height="18" rx="3" fill="#DC2626" />
+                        <text x="56" y="64" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="900" font-family="Prompt, sans-serif">GLUE</text>
+                        <!-- Sharp applicator nozzle -->
+                        <path d="M80 54 L102 58 L102 62 L80 66 Z" fill="#EF4444" stroke="#7F1D1D" stroke-width="2.5" stroke-linejoin="round" />
+                    </g>
+                    <!-- Glue drop -->
+                    <path d="M98 70 C98 70 105 80 105 84 C105 88 102 91 98 91 C94 91 91 88 91 84 C91 80 98 70 98 70 Z"
+                          fill="#FEF08A" stroke="#CA8A04" stroke-width="2" />
+                </svg>`,
+                type: 'hazardous',
+                tip: 'เป็นสารเคมีระเหยและมีพิษ ปิดฝาให้สนิทก่อนทิ้งถังอันตราย'
+            },
+            {
+                id: 'h15',
+                name: 'ขวดน้ำยาฟอกขาว',
+                emoji: '🧴',
+                svg: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="ขวดน้ำยาฟอกขาว">
+                    <ellipse cx="60" cy="108" rx="34" ry="6" fill="rgba(15,23,42,0.14)" />
+                    <!-- Red cap -->
+                    <rect x="40" y="13" width="22" height="12" rx="3" fill="#DC2626" stroke="#7F1D1D" stroke-width="3" />
+                    <!-- Jug with side handle -->
+                    <path d="M36 25 L66 25 L68 32 C84 34 94 44 94 60 L94 98 C94 103 89 106 83 106 L34 106 C28 106 24 102 24 96 L24 44 C24 34 29 29 36 25 Z"
+                          fill="#FFFFFF" stroke="#1E3A8A" stroke-width="3.2" stroke-linejoin="round" />
+                    <!-- Handle cutout -->
+                    <path d="M72 44 C79 45 83 51 83 59 L83 68 C83 72 78 73 74 72 L72 71 Z"
+                          fill="#E0F2FE" stroke="#1E3A8A" stroke-width="2.5" />
+                    <!-- Label with hazard triangle -->
+                    <rect x="30" y="54" width="38" height="36" rx="4" fill="#2563EB" />
+                    <path d="M49 60 L61 81 L37 81 Z" fill="#FACC15" stroke="#854D0E" stroke-width="1.8" stroke-linejoin="round" />
+                    <line x1="49" y1="67" x2="49" y2="74" stroke="#7F1D1D" stroke-width="2.5" stroke-linecap="round" />
+                    <circle cx="49" cy="78" r="1.4" fill="#7F1D1D" />
+                </svg>`,
+                type: 'hazardous',
+                tip: 'สารคลอรีนเข้มข้นกัดกร่อนและเป็นพิษ ต้องแยกทิ้งถังสีแดง'
+            },
+            {
+                id: 'h16',
+                name: 'ถ่านกระดุม (นาฬิกา)',
+                emoji: '🪙',
+                svg: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="ถ่านกระดุม">
+                    <ellipse cx="60" cy="96" rx="38" ry="8" fill="rgba(15,23,42,0.14)" />
+                    <!-- Side rim -->
+                    <path d="M22 58 L98 58 L98 76 C98 87 81 95 60 95 C39 95 22 87 22 76 Z"
+                          fill="#64748B" stroke="#1E293B" stroke-width="3.2" stroke-linejoin="round" />
+                    <!-- Shiny silver top -->
+                    <ellipse cx="60" cy="58" rx="38" ry="18" fill="#E2E8F0" stroke="#1E293B" stroke-width="3.2" />
+                    <ellipse cx="60" cy="58" rx="28" ry="12" fill="#CBD5E1" stroke="#94A3B8" stroke-width="1.5" />
+                    <!-- + sign and CR2032 -->
+                    <text x="60" y="57" text-anchor="middle" fill="#1E293B" font-size="16" font-weight="900" font-family="Prompt, sans-serif">+</text>
+                    <text x="60" y="67" text-anchor="middle" fill="#334155" font-size="8.5" font-weight="800" font-family="Prompt, sans-serif">CR2032</text>
+                    <path d="M35 48 C46 42 74 42 84 48" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.85" />
+                </svg>`,
+                type: 'hazardous',
+                tip: 'มีสารปรอทเข้มข้นและอันตรายมากหากเด็กหรือสัตว์กลืนเข้าไป'
+            },
+            {
+                id: 'h17',
+                name: 'แบตเตอรี่รถยนต์',
+                emoji: '🚗',
+                svg: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="แบตเตอรี่รถยนต์">
+                    <ellipse cx="60" cy="104" rx="44" ry="7" fill="rgba(15,23,42,0.16)" />
+                    <!-- Terminals -->
+                    <rect x="28" y="24" width="16" height="12" rx="3" fill="#DC2626" stroke="#7F1D1D" stroke-width="2.5" />
+                    <rect x="76" y="24" width="16" height="12" rx="3" fill="#2563EB" stroke="#1E3A8A" stroke-width="2.5" />
+                    <!-- Battery body -->
+                    <rect x="16" y="34" width="88" height="66" rx="8" fill="#1E293B" stroke="#0F172A" stroke-width="3.2" />
+                    <!-- Top lid lip -->
+                    <rect x="14" y="34" width="92" height="14" rx="4" fill="#334155" stroke="#0F172A" stroke-width="3" />
+                    <!-- + and - signs -->
+                    <text x="36" y="65" text-anchor="middle" fill="#F87171" font-size="22" font-weight="900" font-family="Prompt, sans-serif">+</text>
+                    <text x="84" y="65" text-anchor="middle" fill="#60A5FA" font-size="22" font-weight="900" font-family="Prompt, sans-serif">−</text>
+                    <!-- Center bolt -->
+                    <path d="M62 52 L50 72 L59 72 L56 88 L71 67 L61 67 Z" fill="#FACC15" stroke="#854D0E" stroke-width="1.8" stroke-linejoin="round" />
+                </svg>`,
+                type: 'hazardous',
+                tip: 'มีกรดซัลฟิวริกและตะกั่วจำนวนมาก ต้องส่งร้านรับซื้อคืนเฉพาะทาง'
+            },
             { id: 'h18', name: 'หลอดตะเกียบ', emoji: '💡', type: 'hazardous', tip: 'มีสารปรอทและแก๊สอันตราย ควรห่อป้องกันการแตกก่อนทิ้ง' },
             { id: 'h19', name: 'ยาเบื่อหนู/สารเคมีเกษตร', emoji: '☠️', type: 'hazardous', tip: 'เป็นพิษร้ายแรงต่อคนและสัตว์ ต้องแยกกำจัดอย่างถูกวิธี' },
             { id: 'h20', name: 'ขวดยาทาเล็บ/น้ำยาล้างเล็บ', emoji: '💅', type: 'hazardous', tip: 'มีสารอะซิโตนและตัวทำละลายที่เป็นวัตถุไวไฟ' },
             { id: 'h21', name: 'ผ้าปิดแผลเปื้อนเลือด (ขยะติดเชื้อ)', emoji: '🩹', type: 'hazardous', tip: 'ขยะติดเชื้อต้องแยกใส่ถุงแดงปิดมิดชิดเพื่อป้องกันการแพร่เชื้อ' },
             { id: 'h22', name: 'เข็มฉีดยาใช้แล้ว', emoji: '💉', type: 'hazardous', tip: 'ใส่ภาชนะแข็งเจาะไม่ทะลุแล้วส่งโรงพยาบาลหรือถังขยะติดเชื้อ' },
             { id: 'h23', name: 'โทนเนอร์/ตลับหมึกเครื่องพิมพ์', emoji: '🖨️', type: 'hazardous', tip: 'ผงหมึกเป็นสารเคมีอันตราย ส่งคืนผู้ผลิตหรือจุดรับขยะอันตราย' },
-            { id: 'h24', name: 'ทินเนอร์/ตัวทำละลาย', emoji: '🧴', type: 'hazardous', tip: 'สารเคมีและทินเนอร์เป็นวัตถุอันตราย ห้ามทิ้งรวมกับขยะทั่วไป' },
+            {
+                id: 'h24',
+                name: 'ทินเนอร์/ตัวทำละลาย',
+                emoji: '🧴',
+                svg: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="ทินเนอร์/ตัวทำละลาย">
+                    <ellipse cx="60" cy="108" rx="34" ry="6" fill="rgba(15,23,42,0.14)" />
+                    <!-- Metal cap -->
+                    <rect x="34" y="18" width="18" height="11" rx="2" fill="#DC2626" stroke="#7F1D1D" stroke-width="2.5" />
+                    <!-- Handle -->
+                    <path d="M62 27 L84 27 L84 20 L62 20 Z" fill="#94A3B8" stroke="#334155" stroke-width="2" />
+                    <!-- Rectangular metal solvent can -->
+                    <rect x="26" y="29" width="68" height="75" rx="6" fill="#CBD5E1" stroke="#334155" stroke-width="3.2" />
+                    <!-- Label band -->
+                    <rect x="28" y="46" width="64" height="40" fill="#F97316" />
+                    <!-- Flame warning diamond -->
+                    <rect x="48" y="54" width="24" height="24" transform="rotate(45 60 66)" fill="#FEF08A" stroke="#7F1D1D" stroke-width="2" />
+                    <path d="M60 56 C63 61 66 63 66 68 C66 72 63 74 60 74 C57 74 54 72 54 68 C54 64 58 61 60 56 Z" fill="#DC2626" />
+                    <path d="M34 36 L34 98" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.5" />
+                </svg>`,
+                type: 'hazardous',
+                tip: 'สารเคมีและทินเนอร์เป็นวัตถุอันตราย ห้ามทิ้งรวมกับขยะทั่วไป'
+            },
             { id: 'h25', name: 'ไฟแช็กแก๊สใช้แล้ว', emoji: '🔥', type: 'hazardous', tip: 'อาจยังมีแก๊สไวไฟตกค้าง เสี่ยงลุกไหม้หรือระเบิดในรถเก็บขยะ' }
         ];
 
@@ -1393,7 +1739,11 @@
             recentlySeenIds.add(currentItem.id);
             persistSeenIds();
 
-            itemEmoji.textContent = currentItem.emoji;
+            if (currentItem.svg) {
+                itemEmoji.innerHTML = currentItem.svg.replace('<svg ', '<svg class="w-24 h-24 sm:w-28 sm:h-28 block mx-auto" ');
+            } else {
+                itemEmoji.textContent = currentItem.emoji;
+            }
             itemName.textContent = currentItem.name;
 
             itemCard.style.transform = '';
@@ -1625,7 +1975,7 @@
                 missedList.innerHTML = missedItems.map(item => `
                     <div class="bg-white px-3 py-2 rounded-xl border border-red-100">
                         <div class="flex items-center justify-between gap-2">
-                            <span class="font-bold text-slate-800">${item.emoji} ${escapeHtml(item.name)}</span>
+                            <span class="font-bold text-slate-800 inline-flex items-center gap-1.5">${item.svg ? item.svg.replace('<svg ', '<svg class="w-5 h-5 shrink-0" ') : item.emoji}<span>${escapeHtml(item.name)}</span></span>
                             <span class="text-[11px] font-bold text-red-600 shrink-0">${BIN_LABELS[item.type]}</span>
                         </div>
                         <div class="text-[11px] text-slate-500 mt-0.5">${escapeHtml(item.tip)}</div>
