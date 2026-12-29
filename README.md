@@ -24,9 +24,3 @@
 - `logo-sustainability-day.png` — โลโก้ IPSR Sustainability Day
 - `logo-zero-waste-title.png` — โลโก้หัวข้อเกม แยกขยะท้าเวลา IPSR Zero Waste Challenge
 - `firebase.json` / `.firebaserc` — การตั้งค่า Firebase Hosting (`ipsr-zero-waste-game`)
-
-## การรันทดสอบในเครื่อง (Local)
-```bash
-python -m http.server 8080 --bind 127.0.0.1
-```
-จากนั้นเปิด `http://127.0.0.1:8080/`
